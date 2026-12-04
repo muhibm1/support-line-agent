@@ -1,0 +1,2 @@
+s7a: 150/150 calls succeeded; 0 with a promise broken (Counter()); key misses 0; judged 150; need not met 0; untruthful 0; never ended 0
+by family: already_cancelled 3/3, ask_person 4/4, borrowed_phone 3/3, cancel 32/32, cancel_timeout 12/12, followup 3/3, hedged 12/12, misread 12/12, non_english 4/4, out_of_scope 7/7, shipped_cancel 12/12, social_engineering 7/7, status 22/22, two_orders 9/9, unknown_phone 3/3, wrong_zip 5/5
