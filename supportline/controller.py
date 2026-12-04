@@ -221,6 +221,25 @@ def sim_events(d: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []
 
 
+def _speak_status(d: Path, sim, o) -> dict:
+    """Speak the code-written status sentence to the caller and return their answer.
+
+    The model never retells the status in its own words, so it cannot add a date,
+    a promise or a detail the records do not hold.
+    """
+    words = status_sentence(o)
+    audit(d, "status_spoken", order=o.number)
+    reply = sim.agent_say(d, words)
+    for _ in range(3):
+        if not reply.startswith("[the caller has not answered yet"):
+            break
+        reply = sim.agent_wait(d)
+    heard = reply[len("CALLER: "):].split("\n")[0] if reply.startswith("CALLER: ") else ""
+    return {"spoken_to_caller": words, "caller_said": heard or reply,
+            "next": "the status above has already been spoken to the caller; do not repeat it or add to it. "
+                    "Answer what the caller said next."}
+
+
 def _pick_order(st: dict, args: list[str]):
     """The verified order a tool acts on: the one named in args, else the last verified one."""
     verified = st.get("verified") or ([st["verified_order"]] if st.get("verified_order") else [])
@@ -312,9 +331,7 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
                 "items": [{"name": it["name"], "qty": it["qty"]} for it in o.items],
                 "total": str(o.total), "tracking": o.tracking,
                 "cancellable": o.status == "unfulfilled",
-                "say": status_sentence(o),
-                "next": "if the caller asked about this order, speak the 'say' text word for word and add nothing; "
-                        "if they asked to cancel, go straight to request_cancel instead"}
+                **_speak_status(d, sim, o)}
 
     if name == "request_cancel":
         if number in st["done"]:
