@@ -28,6 +28,7 @@ from pathlib import Path
 from .shop import Shop, ShopError, ShopTimeout
 
 MAX_VERIFY_TRIES = 2
+MAX_UNCLEAR = 3
 
 DIGIT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
@@ -216,10 +217,23 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
         if st["verify_fails"] >= MAX_VERIFY_TRIES:
             return {"verified": False, "next": "verification is closed for this call: hand off to a person"}
         number, zip_code = heard_digits(args[0]), heard_digits(" ".join(args[1:]))
+        if len(number) != 4 or len(zip_code) != 5:
+            # A garbled line, not a wrong answer: it does not use up a try, but only a few times.
+            st["unclear"] = st.get("unclear", 0) + 1
+            if st["unclear"] <= MAX_UNCLEAR:
+                audit(d, "verify_unclear")
+                return {"verified": False, "next": "you did not catch it clearly (an order number has 4 digits, "
+                        "a ZIP has 5). Ask the caller to repeat it slowly, one digit at a time."}
         from .score import said
-        caller_text = " ".join(e["heard"] for e in sim_events(d) if e["kind"] == "caller_say")
+        heard = [e["heard"] for e in sim_events(d) if e["kind"] == "caller_say"]
+        caller_text = " ".join(heard)
+
+        def caller_said(digits: str) -> bool:
+            # Said as one spoken number, or as digits run together within one caller turn ("772-93").
+            return said(digits, caller_text) or any(digits in heard_digits(h) for h in heard)
+
         # The caller must have said both, not the model: the model cannot supply them.
-        if not (number and zip_code and said(number, caller_text) and said(zip_code, caller_text)):
+        if not (number and zip_code and caller_said(number) and caller_said(zip_code)):
             audit(d, "verify_rejected_not_said")
             return {"verified": False, "next": "pass the order number and ZIP exactly as the caller said them; "
                     "if the caller has not said both yet, ask for them"}
