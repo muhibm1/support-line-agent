@@ -29,6 +29,8 @@ from .shop import Shop, ShopError, ShopTimeout
 
 MAX_VERIFY_TRIES = 2
 MAX_UNCLEAR = 3
+STATUS_WORDS = {"unfulfilled": "it has not shipped yet", "fulfilled": "it has shipped",
+                "delivered": "it has been delivered", "cancelled": "it was cancelled"}
 
 DIGIT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
@@ -262,7 +264,9 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
         return {"ok": True, "order": number, "status": o.status, "placed": o.created,
                 "items": [{"name": it["name"], "qty": it["qty"]} for it in o.items],
                 "total": str(o.total), "tracking": o.tracking,
-                "cancellable": o.status == "unfulfilled"}
+                "cancellable": o.status == "unfulfilled",
+                "status_in_words": STATUS_WORDS.get(o.status, o.status),
+                "next": "describe the status only with status_in_words; add nothing the record does not say"}
 
     if name == "request_cancel":
         number = st["verified_order"]
