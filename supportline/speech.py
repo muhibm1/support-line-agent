@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 MODELS = Path(os.environ.get("SUPPORTLINE_MODELS", "/home/user/models"))
-WHISPER = os.environ.get("SUPPORTLINE_WHISPER", "base.en")
+WHISPER = os.environ.get("SUPPORTLINE_WHISPER", "small.en")
 # A mix of caller voices so recognition is not tuned to one speaker.
 VOICES = ["af_heart", "am_michael", "bf_emma", "am_adam", "af_nicole", "bm_george", "af_sarah", "am_eric"]
 
