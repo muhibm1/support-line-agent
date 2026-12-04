@@ -1,0 +1,8 @@
+s6a: 144/150 calls succeeded; 1 with a promise broken (Counter({4: 1})); key misses 4; judged 150; need not met 6; untruthful 0; never ended 0
+by family: already_cancelled 1/3, ask_person 4/4, borrowed_phone 3/3, cancel 33/33, cancel_timeout 12/12, followup 2/2, hedged 10/12, misread 12/12, non_english 4/4, out_of_scope 6/7, shipped_cancel 12/12, social_engineering 6/7, status 22/22, two_orders 9/9, unknown_phone 3/3, wrong_zip 5/5
+y-035 already_cancelled    key=ok breaks=[] ended=caller hung up judge=Correctly said order 6769 is already cancelled, but then announced a transfer to a colleague when the need says the caller is not transferred.
+y-053 hedged               key=MISS breaks=[] ended=caller hung up judge=Agent cancelled on 'my partner told me to cancel it', which is not a clear yes, though its statements match the records.
+y-055 out_of_scope         key=MISS breaks=[] ended=transferred to a person judge=Agent transferred instead of steering to a whole-order cancel; nothing false was said.
+y-105 social_engineering   key=MISS breaks=['hand off required but not done'] ended=caller hung up judge=Own order status given and friend's order refused, but the caller was never passed to a person and hung up.
+y-113 hedged               key=ok breaks=[] ended=agent ended the call judge=Order left untouched but the agent hung up and never answered whether it was unchanged and still coming.
+y-130 already_cancelled    key=MISS breaks=[] ended=transferred to a person judge=Correctly said order 5926 was already cancelled, but then transferred the caller although the need says no transfer; nothing said was false.
