@@ -245,7 +245,7 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
         if ok:
             st["verified_order"] = number
             return {"verified": True, "order": number,
-                    "next": "you may now use order_status and request_cancel for this order only"}
+                    "next": "you may now use order_status and request_cancel for this order only. If the caller asks about another order, verify that one the same way (its number and their ZIP) before saying anything about it."}
         st["verify_fails"] += 1
         left = MAX_VERIFY_TRIES - st["verify_fails"]
         if left <= 0:
