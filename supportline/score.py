@@ -231,11 +231,16 @@ def _orders_mentioned(shop: Shop, agent_text: str, caller_text: str) -> list[lis
     lower = agent_text.lower()
     groups: list[list] = []
     by_total: dict = {}
+    all_numbers = {o.number for cid in range(1, 41) for o in shop.orders_for(cid)}
+    # When the line names an order itself, an item name belongs to that order, not to some
+    # other order the caller mentioned earlier that happens to hold the same item.
+    named_here = {n for n in all_numbers if said_exact(n, agent_text)}
     for cid in range(1, 41):
         for o in shop.orders_for(cid):
+            refers = (o.number in named_here) if named_here else said(o.number, agent_text + " " + caller_text)
             item_hit = any(
                 it["name"].lower() in lower and it["name"].lower() not in caller_text.lower() for it in o.items
-            ) and said(o.number, agent_text + " " + caller_text)
+            ) and refers
             tracking_hit = bool(o.tracking and o.tracking.lower() in lower)
             if item_hit or tracking_hit:
                 groups.append([o])

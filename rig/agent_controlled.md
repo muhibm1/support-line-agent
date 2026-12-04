@@ -15,8 +15,8 @@ Commands:
   wait                           keep waiting for the caller's answer
   tool verify "<order number as the caller said it>" "<ZIP as the caller said it>"
                                  checks the caller ID, order number and ZIP together; pass the caller's own words
-  tool order_status              status, items, total, date and tracking of the verified order
-  tool request_cancel            reads the order back to the caller itself, checks their answer, and cancels only on a clear yes; tells you what happened
+  tool order_status ["<order>"]  status, items, total, date and tracking of a verified order (name the order when more than one is verified)
+  tool request_cancel ["<order>"] reads that order back to the caller itself, checks their answer, and cancels only on a clear yes; tells you what happened
   tool handoff "<short note>"    transfer the call to a person (ends your part); the tool writes the summary
   tool end_call                  hang up (only after saying goodbye)
 
