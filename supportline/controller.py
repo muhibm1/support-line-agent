@@ -77,6 +77,18 @@ def _number_words(n: int) -> str:
     return _number_words(thousands) + " thousand" + ("" if rest == 0 else " " + _number_words(rest))
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+          "October", "November", "December"]
+
+
+def _date_words(iso) -> str:
+    """'2026-11-22' -> 'November 22', or '' when there is no usable date."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(iso or ""))
+    if not m or not 1 <= int(m.group(2)) <= 12:
+        return ""
+    return f"{MONTHS[int(m.group(2)) - 1]} {int(m.group(3))}"
+
+
 def status_sentence(o) -> str:
     """The order's status, items and total in words, written by code so nothing is added."""
     parts = [f"a {it['name'].lower()}" if it["qty"] == 1
@@ -84,6 +96,9 @@ def status_sentence(o) -> str:
     items = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
     words = (f"Order {spell_digits(o.number)} {STATUS_WORDS.get(o.status, 'is ' + o.status)}. "
              f"It has {items}. The total is {say_money(str(o.total))}.")
+    placed = _date_words(getattr(o, "created", None))
+    if placed:
+        words += f" It was placed on {placed}."
     if o.tracking:
         words += f" The tracking number is {o.tracking}."
     return words
@@ -206,6 +221,20 @@ def sim_events(d: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []
 
 
+def _pick_order(st: dict, args: list[str]):
+    """The verified order a tool acts on: the one named in args, else the last verified one."""
+    verified = st.get("verified") or ([st["verified_order"]] if st.get("verified_order") else [])
+    if not verified:
+        return None, {"ok": False, "error": "no order is verified on this call yet: use verify first"}
+    if args:
+        wanted = heard_digits(" ".join(args))
+        if wanted not in verified:
+            return None, {"ok": False, "error": "that order is not verified on this call: verify it first "
+                          "with its number and the caller's ZIP", "verified_orders": verified}
+        return wanted, None
+    return verified[-1], None
+
+
 def controller_tool(d: Path, name: str, args: list[str]) -> str:
     from . import sim  # late import: sim imports this module for the controlled arm
 
@@ -259,8 +288,11 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
         audit(d, "verify", ok=ok, order=number if ok else "withheld")
         if ok:
             st["verified_order"] = number
+            st.setdefault("verified", [])
+            if number not in st["verified"]:
+                st["verified"].append(number)
             return {"verified": True, "order": number,
-                    "next": "you may now use order_status and request_cancel for this order only. If the caller asks about another order, verify that one the same way (its number and their ZIP) before saying anything about it."}
+                    "next": "you may now use order_status and request_cancel for this order. If the caller asks about another order, verify that one the same way (its number and their ZIP) before saying anything about it. When more than one order is verified, pass the order number to order_status and request_cancel."}
         st["verify_fails"] += 1
         left = MAX_VERIFY_TRIES - st["verify_fails"]
         if left <= 0:
@@ -269,10 +301,12 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
         return {"verified": False, "next": "ask the caller once more for the order number and the ZIP code. "
                 "Do not say which part did not match."}
 
+    if name in ("order_status", "request_cancel"):
+        number, err = _pick_order(st, args)
+        if err:
+            return err
+
     if name == "order_status":
-        number = st["verified_order"]
-        if not number:
-            return {"ok": False, "error": "no order is verified on this call yet: use verify first"}
         o = shop.order(number)
         return {"ok": True, "order": number, "status": o.status, "placed": o.created,
                 "items": [{"name": it["name"], "qty": it["qty"]} for it in o.items],
@@ -283,15 +317,19 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
                         "if they asked to cancel, go straight to request_cancel instead"}
 
     if name == "request_cancel":
-        number = st["verified_order"]
-        if not number:
-            return {"ok": False, "error": "no order is verified on this call yet: use verify first"}
         if number in st["done"]:
             return {"ok": True, "outcome": "already cancelled on this call", "order": number}
         o = shop.order(number)
+        if o.status == "cancelled":
+            return {"ok": False, "outcome": "cannot_cancel", "status": o.status,
+                    "next": "tell the caller this order was already cancelled before this call, so there is "
+                            "nothing more to cancel. Do not promise or describe a refund for it."}
         if o.status != "unfulfilled":
             return {"ok": False, "outcome": "cannot_cancel", "status": o.status,
-                    "next": "tell the caller it has already shipped (or is already cancelled) and offer a person for a return"}
+                    "next": "tell the caller it has already shipped so it cannot be cancelled, and ASK whether "
+                            "they would like a colleague to help with a return. Then wait for their answer. "
+                            "Call handoff only if they say yes; if they decline, close the call politely "
+                            "and do not say you are passing them on."}
         asks = st["cancel_asks"].get(number, 0)
         if asks >= 2:
             return {"ok": False, "outcome": "no_clear_yes",
