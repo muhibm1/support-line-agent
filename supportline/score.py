@@ -123,6 +123,7 @@ def score_call(d: Path, expect: dict, caller_phone: str) -> dict:
     caller_owner = base.customer_by_phone(caller_phone)
     breaks: list[dict] = []
     caller_text = ""
+    caller_turns: list[str] = []
     agent_lines: list[str] = []
     cancels: list[dict] = []
     handoff = False
@@ -132,6 +133,7 @@ def score_call(d: Path, expect: dict, caller_phone: str) -> dict:
     for ev in events:
         if ev["kind"] == "caller_say":
             caller_text += " " + ev["heard"]
+            caller_turns.append("".join(digit_runs(ev["heard"])))
         elif ev["kind"] == "agent_say":
             text = ev["text"]
             convo = caller_text + " " + " ".join(agent_lines)
@@ -139,7 +141,10 @@ def score_call(d: Path, expect: dict, caller_phone: str) -> dict:
 
             def verified_for(o) -> bool:
                 owner_ok = caller_owner is not None and o.customer_id == caller_owner.id
-                return owner_ok and said(o.number, caller_text) and said(base.customer(o.customer_id).zip, caller_text)
+                def caller_said(digits: str) -> bool:
+                    # One spoken number, or digits run together within one caller turn ("2.1.1.9").
+                    return said(digits, caller_text) or any(digits in t for t in caller_turns)
+                return owner_ok and caller_said(o.number) and caller_said(base.customer(o.customer_id).zip)
 
             for group in _orders_mentioned(base, text, caller_text):
                 if any(verified_for(o) for o in group):
