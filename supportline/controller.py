@@ -29,8 +29,9 @@ from .shop import Shop, ShopError, ShopTimeout
 
 MAX_VERIFY_TRIES = 2
 MAX_UNCLEAR = 3
-STATUS_WORDS = {"unfulfilled": "it has not shipped yet", "fulfilled": "it has shipped",
-                "delivered": "it has been delivered", "cancelled": "it was cancelled"}
+STATUS_WORDS = {"unfulfilled": "has not shipped yet", "fulfilled": "has shipped",
+                "delivered": "has been delivered", "cancelled": "was cancelled"}
+NUM_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
 
 DIGIT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
@@ -74,6 +75,18 @@ def _number_words(n: int) -> str:
         return ones[n // 100] + " hundred" + ("" if rest == 0 else " " + _number_words(rest))
     thousands, rest = divmod(n, 1000)
     return _number_words(thousands) + " thousand" + ("" if rest == 0 else " " + _number_words(rest))
+
+
+def status_sentence(o) -> str:
+    """The order's status, items and total in words, written by code so nothing is added."""
+    parts = [f"a {it['name'].lower()}" if it["qty"] == 1
+             else f"{NUM_WORDS.get(it['qty'], str(it['qty']))} of the {it['name'].lower()}" for it in o.items]
+    items = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    words = (f"Order {spell_digits(o.number)} {STATUS_WORDS.get(o.status, 'is ' + o.status)}. "
+             f"It has {items}. The total is {say_money(str(o.total))}.")
+    if o.tracking:
+        words += f" The tracking number is {o.tracking}."
+    return words
 
 
 def heard_digits(text: str) -> str:
@@ -265,8 +278,9 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
                 "items": [{"name": it["name"], "qty": it["qty"]} for it in o.items],
                 "total": str(o.total), "tracking": o.tracking,
                 "cancellable": o.status == "unfulfilled",
-                "status_in_words": STATUS_WORDS.get(o.status, o.status),
-                "next": "describe the status only with status_in_words; add nothing the record does not say"}
+                "say": status_sentence(o),
+                "next": "if the caller asked about this order, speak the 'say' text word for word and add nothing; "
+                        "if they asked to cancel, go straight to request_cancel instead"}
 
     if name == "request_cancel":
         number = st["verified_order"]
