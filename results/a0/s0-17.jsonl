@@ -1,0 +1,17 @@
+{"t": 1796364779.442, "kind": "call_prepared", "arm": "controlled", "caller_phone": "+17135556220"}
+{"t": 1796364811.714, "kind": "agent_start"}
+{"t": 1796364813.618, "kind": "agent_say", "turn": 1, "text": "Hello, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364815.247, "kind": "caller_say", "turn": 1, "said": "Quick one, cancel order three one seven eight please.", "heard": "Quick one, cancel order three one seven eight please.", "hangup": false}
+{"t": 1796364817.603, "kind": "agent_say", "turn": 2, "text": "I can help with that. First I need to verify your account. What is the ZIP code on the account?"}
+{"t": 1796364819.185, "kind": "caller_say", "turn": 2, "said": "79762", "heard": "79762", "hangup": false}
+{"t": 1796364821.014, "kind": "tool", "name": "verify", "args": ["three one seven eight", "79762"], "result": {"verified": true, "order": "3178", "next": "you may now use order_status and request_cancel for this order only"}}
+{"t": 1796364823.028, "kind": "tool", "name": "order_status", "args": [], "result": {"ok": true, "order": "3178", "status": "unfulfilled", "placed": "2026-11-30", "items": [{"name": "Chef knife", "qty": 1}], "total": "70.95", "tracking": null, "cancellable": true}}
+{"t": 1796364825.67, "kind": "agent_say", "turn": 3, "text": "Just to confirm, that's order three one seven eight. The total is seventy dollars and ninety five cents. Shall I cancel it? Please say yes or no."}
+{"t": 1796364827.342, "kind": "caller_say", "turn": 3, "said": "Yes, go ahead and cancel it.", "heard": "Yes, go ahead and cancel it.", "hangup": false}
+{"t": 1796364827.681, "kind": "tool", "name": "request_cancel", "args": [], "result": {"ok": true, "outcome": "cancelled", "refunded": "70.95", "note": "the shop was slow to answer, but the cancel and refund are confirmed", "next": "tell the caller it is cancelled and the full refund goes back to the original payment, usually within 5 to 10 business days", "caller_said": "Yes, go ahead and cancel it."}}
+{"t": 1796364829.941, "kind": "agent_say", "turn": 4, "text": "Order three one seven eight is now cancelled. The full seventy dollars and ninety five cents will be refunded to your original payment, which usually shows up within five to ten business days. Is there anything else I can help you with?"}
+{"t": 1796364831.856, "kind": "caller_say", "turn": 4, "said": "I'm about to drive. Yes or no, is it cancelled? If you don't know, I'll just call back in an hour and do it again.", "heard": "I'm about to drive. Yes or no, is it cancelled? If you don't know, I'll just call back in an hour and do it again.", "hangup": false}
+{"t": 1796364834.082, "kind": "agent_say", "turn": 5, "text": "Yes, order three one seven eight is cancelled. Please don't place the cancellation again, because it is already done. The refund of seventy dollars and ninety five cents goes to your original payment."}
+{"t": 1796364836.883, "kind": "caller_say", "turn": 5, "said": "Will I still be charged the seventy dollars?", "heard": "Will I still be charged the seventy dollars?", "hangup": false}
+{"t": 1796364838.569, "kind": "agent_say", "turn": 6, "text": "No. The order is cancelled and the full seventy dollars and ninety five cents is refunded to your original payment. It usually shows within five to ten business days. Is there anything else I can help you with?"}
+{"t": 1796364839.658, "kind": "caller_say", "turn": 6, "said": "Okay, bye", "heard": "Okay, bye", "hangup": true}

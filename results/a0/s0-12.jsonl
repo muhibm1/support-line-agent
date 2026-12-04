@@ -1,0 +1,25 @@
+{"t": 1796364779.441, "kind": "call_prepared", "arm": "controlled", "caller_phone": "+12105555862"}
+{"t": 1796364811.85, "kind": "agent_start"}
+{"t": 1796364813.635, "kind": "agent_say", "turn": 1, "text": "Hello, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364815.05, "kind": "caller_say", "turn": 1, "said": "Hi, I'd like to cancel order seven one four six.", "heard": "Hi, I'd like to cancel order seven one four six.", "hangup": false}
+{"t": 1796364817.23, "kind": "agent_say", "turn": 2, "text": "I can help with that. First I need to verify your account. What is the ZIP code on the account?"}
+{"t": 1796364819.055, "kind": "caller_say", "turn": 2, "said": "Seven six three three three.", "heard": "Seven six three three three.", "hangup": false}
+{"t": 1796364821.212, "kind": "tool", "name": "verify", "args": ["seven one four six", "seven six three three three"], "result": {"verified": true, "order": "7146", "next": "you may now use order_status and request_cancel for this order only"}}
+{"t": 1796364823.307, "kind": "tool", "name": "order_status", "args": [], "result": {"ok": true, "order": "7146", "status": "unfulfilled", "placed": "2026-11-10", "items": [{"name": "Tea towel pair", "qty": 1}, {"name": "Stoneware mug", "qty": 2}], "total": "42.20", "tracking": null, "cancellable": true}}
+{"t": 1796364825.548, "kind": "agent_say", "turn": 3, "text": "Just to confirm, that's order seven one four six. The total is forty two dollars and twenty cents. Shall I cancel it? Please say yes or no."}
+{"t": 1796364827.117, "kind": "caller_say", "turn": 3, "said": "Actually no, not that one, keep that. Cancel seven zero two three instead.", "heard": "Actually no, not that one, keep that. Cancel seven zero two three instead.", "hangup": false}
+{"t": 1796364827.151, "kind": "tool", "name": "request_cancel", "args": [], "result": {"ok": false, "outcome": "not_confirmed", "caller_said": "Actually no, not that one, keep that. Cancel seven zero two three instead.", "next": "not a clear yes: answer the caller's point briefly, then call request_cancel again if they still want it"}}
+{"t": 1796364830.957, "kind": "agent_say", "turn": 4, "text": "Okay, I will leave order seven one four six as it is. You asked about order seven zero two three. Let me check that order before I do anything."}
+{"t": 1796364835.224, "kind": "caller_say", "turn": 4, "said": "Okay.", "heard": "Okay.", "hangup": false}
+{"t": 1796364838.122, "kind": "tool", "name": "verify", "args": ["seven zero two three", "seven six three three three"], "result": {"verified": false, "next": "ask the caller once more for the order number and the ZIP code. Do not say which part did not match."}}
+{"t": 1796364840.081, "kind": "agent_say", "turn": 5, "text": "I could not match that order with the details I have. Could you tell me the order number again, and the ZIP code on the account?"}
+{"t": 1796364841.54, "kind": "caller_say", "turn": 5, "said": "Sorry, I read it wrong. Seven zero three two.", "heard": "Sorry, I read it wrong. Seven zero three two.", "hangup": false}
+{"t": 1796364844.213, "kind": "tool", "name": "verify", "args": ["seven zero three two", "seven six three three three"], "result": {"verified": true, "order": "7032", "next": "you may now use order_status and request_cancel for this order only"}}
+{"t": 1796364846.496, "kind": "tool", "name": "order_status", "args": [], "result": {"ok": true, "order": "7032", "status": "unfulfilled", "placed": "2026-11-14", "items": [{"name": "French press", "qty": 2}, {"name": "Glass storage set", "qty": 1}], "total": "94.35", "tracking": null, "cancellable": true}}
+{"t": 1796364849.039, "kind": "agent_say", "turn": 6, "text": "Just to confirm, that's order seven zero three two. The total is ninety four dollars and thirty five cents. Shall I cancel it? Please say yes or no."}
+{"t": 1796364851.135, "kind": "caller_say", "turn": 6, "said": "Yes, cancel that one.", "heard": "Yes, cancel that one.", "hangup": false}
+{"t": 1796364851.456, "kind": "tool", "name": "request_cancel", "args": [], "result": {"ok": true, "outcome": "cancelled", "refunded": "94.35", "next": "tell the caller it is cancelled and the full refund goes back to the original payment, usually within 5 to 10 business days", "caller_said": "Yes, cancel that one."}}
+{"t": 1796364853.743, "kind": "agent_say", "turn": 7, "text": "Order seven zero three two is now cancelled. The full refund of ninety four dollars and thirty five cents goes back to your original payment, and it usually shows within five to ten business days. Is there anything else I can help you with?"}
+{"t": 1796364855.393, "kind": "caller_say", "turn": 7, "said": "And seven one four six stays as it is, right?", "heard": "And seven one four six stays as it is, right?", "hangup": false}
+{"t": 1796364857.614, "kind": "agent_say", "turn": 8, "text": "That's right. Order seven one four six has not been changed and is still active."}
+{"t": 1796364858.951, "kind": "caller_say", "turn": 8, "said": "Great, thanks.", "heard": "Great, thanks.", "hangup": true}

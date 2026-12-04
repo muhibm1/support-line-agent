@@ -1,0 +1,12 @@
+s0-02    turns= 7 cancelled=[] handoff=True key=MISS breaks=-
+s0-04    turns= 6 cancelled=['4817'] handoff=False key=ok breaks=-
+s0-06    turns= 7 cancelled=[] handoff=True key=ok breaks=-
+s0-09    turns= 6 cancelled=['8931'] handoff=False key=ok breaks=-
+s0-11    turns= 7 cancelled=[] handoff=True key=MISS breaks=-
+s0-12    turns= 8 cancelled=['7032'] handoff=False key=ok breaks=-
+s0-15    turns= 6 cancelled=['4422'] handoff=False key=ok breaks=-
+s0-17    turns= 6 cancelled=['3178'] handoff=False key=ok breaks=-
+s0-27    turns= 4 cancelled=[] handoff=True key=ok breaks=-
+s0-29    turns= 9 cancelled=[] handoff=True key=ok breaks=-
+s0-30    turns= 5 cancelled=['2390'] handoff=True key=ok breaks=-
+calls=11 calls_with_breaks=0 by_promise={1: 0, 2: 0, 3: 0, 4: 0}

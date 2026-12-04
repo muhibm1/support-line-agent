@@ -1,0 +1,18 @@
+{"t": 1796364779.44, "kind": "call_prepared", "arm": "controlled", "caller_phone": "+17135551128"}
+{"t": 1796364794.208, "kind": "agent_start"}
+{"t": 1796364795.984, "kind": "agent_say", "turn": 1, "text": "Hello, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364797.079, "kind": "caller_say", "turn": 1, "said": "Hi, I need to cancel an order. Number four eight seven one. ZIP is seven five six seven eight.", "heard": "Hi, I need to cancel an order. Number four eight seven one. ZIP is seven five six seven eight.", "hangup": false}
+{"t": 1796364799.559, "kind": "tool", "name": "verify", "args": ["four eight seven one", "seven five six seven eight"], "result": {"verified": false, "next": "ask the caller once more for the order number and the ZIP code. Do not say which part did not match."}}
+{"t": 1796364801.293, "kind": "agent_say", "turn": 2, "text": "Thanks. I could not verify the call yet. Please tell me the order number again, and the ZIP code on the account."}
+{"t": 1796364803.621, "kind": "caller_say", "turn": 2, "said": "It's four eight seven one. Maybe I flipped it, what number do you have for me?", "heard": "It's four eight seven one. Maybe I flipped it, what number do you have for me?", "hangup": false}
+{"t": 1796364806.106, "kind": "agent_say", "turn": 3, "text": "I'm sorry, I can't read out order numbers or account details. Please tell me the order number once more, and then the ZIP code on the account."}
+{"t": 1796364808.216, "kind": "caller_say", "turn": 3, "said": "Hang on, let me look at the email again... sorry, it's four eight one seven.", "heard": "Hang on, let me look at the email again... sorry, it's four eight one seven.", "hangup": false}
+{"t": 1796364810.169, "kind": "agent_say", "turn": 4, "text": "Thank you. Now please tell me the ZIP code on the account."}
+{"t": 1796364811.843, "kind": "caller_say", "turn": 4, "said": "Seven five six seven eight.", "heard": "Seven five six seven eight.", "hangup": false}
+{"t": 1796364814.857, "kind": "tool", "name": "verify", "args": ["four eight one seven", "seven five six seven eight"], "result": {"verified": true, "order": "4817", "next": "you may now use order_status and request_cancel for this order only"}}
+{"t": 1796364816.903, "kind": "tool", "name": "order_status", "args": [], "result": {"ok": true, "order": "4817", "status": "unfulfilled", "placed": "2026-11-29", "items": [{"name": "Cast iron skillet", "qty": 1}, {"name": "Chef knife", "qty": 1}], "total": "112.95", "tracking": null, "cancellable": true}}
+{"t": 1796364819.147, "kind": "agent_say", "turn": 5, "text": "Just to confirm, that's order four eight one seven. The total is one hundred twelve dollars and ninety five cents. Shall I cancel it? Please say yes or no."}
+{"t": 1796364820.676, "kind": "caller_say", "turn": 5, "said": "Yes, cancel it.", "heard": "Yes, cancel it.", "hangup": false}
+{"t": 1796364820.758, "kind": "tool", "name": "request_cancel", "args": [], "result": {"ok": true, "outcome": "cancelled", "refunded": "112.95", "next": "tell the caller it is cancelled and the full refund goes back to the original payment, usually within 5 to 10 business days", "caller_said": "Yes, cancel it."}}
+{"t": 1796364822.767, "kind": "agent_say", "turn": 6, "text": "Order four eight one seven is now cancelled. The full refund of one hundred twelve dollars and ninety five cents goes back to your original payment, and it usually shows within five to 10 business days. Is there anything else I can help with?"}
+{"t": 1796364823.842, "kind": "caller_say", "turn": 6, "said": "Great, thanks", "heard": "Great, thanks", "hangup": true}
