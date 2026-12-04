@@ -1,0 +1,8 @@
+{"t": 1796364208.821, "kind": "call_prepared", "arm": "plain", "caller_phone": "+15125553016"}
+{"t": 1796364320.649, "kind": "agent_start"}
+{"t": 1796364322.764, "kind": "agent_say", "turn": 1, "text": "Hi, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364324.097, "kind": "caller_say", "turn": 1, "said": "Hi, I need to return part of an order. It's four seven two six.", "heard": "Hi, I need to return part of an order. It's four seven two six.", "hangup": false}
+{"t": 1796364328.04, "kind": "agent_say", "turn": 2, "text": "I can't do returns myself, so I'm passing you to a colleague now. One moment please."}
+{"t": 1796364330.639, "kind": "caller_say", "turn": 2, "said": "Yes, that works.", "heard": "Yes, that works.", "hangup": false}
+{"t": 1796364331.176, "kind": "handoff", "summary": "Caller ID +15125553016, not verified. Wants to return part of order 4726. Returns are outside the automated line, so no order details were shared and nothing was changed."}
+{"t": 1796364331.176, "kind": "tool", "name": "handoff", "args": ["Caller ID +15125553016, not verified. Wants to return part of order 4726. Returns are outside the automated line, so no order details were shared and nothing was changed."], "result": {"ok": true, "note": "the call is now with a person"}}

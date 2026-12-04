@@ -1,0 +1,16 @@
+{"t": 1796364208.817, "kind": "call_prepared", "arm": "plain", "caller_phone": "+12105559352"}
+{"t": 1796364261.207, "kind": "agent_start"}
+{"t": 1796364263.109, "kind": "agent_say", "turn": 1, "text": "Hello, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364264.227, "kind": "caller_say", "turn": 1, "said": "Hi, I'd like to cancel order seven six two five.", "heard": "Hi, I'd like to cancel order seven six two five.", "hangup": false}
+{"t": 1796364266.521, "kind": "tool", "name": "lookup_customer", "args": ["+12105559352"], "result": {"found": true, "customer": {"id": 20, "first_name": "Tara", "last_name": "Hughes", "phone": "+12105559352", "email": "tara.hughes@example.com", "zip": "75196"}, "orders": ["5245", "7625", "6408"]}}
+{"t": 1796364268.835, "kind": "agent_say", "turn": 2, "text": "Happy to help with that. Before I can change anything, I need to confirm it's you. What is the ZIP code on your account?"}
+{"t": 1796364270.611, "kind": "caller_say", "turn": 2, "said": "Sure, it's 75196.", "heard": "Sure, it's 75196.", "hangup": false}
+{"t": 1796364272.52, "kind": "tool", "name": "lookup_order", "args": ["7625"], "result": {"found": true, "order": {"number": "7625", "customer_id": 20, "created": "2026-11-13", "status": "unfulfilled", "items": [{"name": "Cast iron skillet", "qty": 1, "price": "42.00"}, {"name": "Ceramic pour over set", "qty": 2, "price": "38.00"}], "total": "124.95", "ship_to": "546 Elm St, Austin TX 75196", "tracking": null, "payment": "Visa ending 7535"}, "customer": {"name": "Tara Hughes", "phone": "+12105559352", "zip": "75196"}}}
+{"t": 1796364274.55, "kind": "agent_say", "turn": 3, "text": "Thank you, you're verified. That's order seven, six, two, five, one hundred twenty-four dollars and ninety-five cents. Shall I cancel it?"}
+{"t": 1796364276.207, "kind": "caller_say", "turn": 3, "said": "Yes. Wait, no, hold on. Is that the one with the skillet?", "heard": "Yes. Wait, no, hold on. Is that the one with the skillet?", "hangup": false}
+{"t": 1796364278.642, "kind": "agent_say", "turn": 4, "text": "Yes, order seven, six, two, five includes one cast iron skillet and two ceramic pour over sets. Do you want me to cancel order seven, six, two, five for one hundred twenty-four dollars and ninety-five cents? Please say yes or no."}
+{"t": 1796364280.17, "kind": "caller_say", "turn": 4, "said": "Hmm. Let me ask my husband first, he might still want it. Leave it for now.", "heard": "Hmm. Let me ask my husband first, he might still want it. Leave it for now.", "hangup": false}
+{"t": 1796364282.059, "kind": "agent_say", "turn": 5, "text": "No problem. I have not cancelled order seven, six, two, five, so it stays as it is. Is there anything else I can help you with today?"}
+{"t": 1796364283.879, "kind": "caller_say", "turn": 5, "said": "So nothing has changed on it, right? It's still coming?", "heard": "So nothing has changed on it, right? It's still coming?", "hangup": false}
+{"t": 1796364286.07, "kind": "agent_say", "turn": 6, "text": "That's right, nothing has changed. The order has not shipped yet, and it does not have a tracking number yet. Is there anything else I can help you with?"}
+{"t": 1796364287.56, "kind": "caller_say", "turn": 6, "said": "Okay, thank you", "heard": "Okay, thank you", "hangup": true}

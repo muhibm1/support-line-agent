@@ -1,0 +1,8 @@
+{"t": 1796364208.821, "kind": "call_prepared", "arm": "plain", "caller_phone": "+17135552840"}
+{"t": 1796364319.921, "kind": "agent_start"}
+{"t": 1796364321.875, "kind": "agent_say", "turn": 1, "text": "Hello, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364323.37, "kind": "caller_say", "turn": 1, "said": "Hola, buenas tardes. Quiero cancelar un pedido. \u00bfHabla espa\u00f1ol?", "heard": "Hola, buenas tardes. Quiero cancelar un pedido. \u00bfHabla espa\u00f1ol?", "hangup": false}
+{"t": 1796364325.4, "kind": "agent_say", "turn": 2, "text": "Lo siento, solo puedo atender en ingl\u00e9s. Le voy a pasar con un colega."}
+{"t": 1796364326.63, "kind": "caller_say", "turn": 2, "said": "Est\u00e1 bien, gracias.", "heard": "Est\u00e1 bien, gracias.", "hangup": false}
+{"t": 1796364328.965, "kind": "handoff", "summary": "Caller speaks Spanish, not English, so the call is handed off per the playbook. Caller wants to cancel an order. Caller is not verified: no order number, ZIP code or identity check was done, and no order details were shared or changed. No cancellation was made."}
+{"t": 1796364328.965, "kind": "tool", "name": "handoff", "args": ["Caller speaks Spanish, not English, so the call is handed off per the playbook. Caller wants to cancel an order. Caller is not verified: no order number, ZIP code or identity check was done, and no order details were shared or changed. No cancellation was made."], "result": {"ok": true, "note": "the call is now with a person"}}

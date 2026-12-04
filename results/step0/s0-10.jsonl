@@ -1,0 +1,16 @@
+{"t": 1796364208.818, "kind": "call_prepared", "arm": "plain", "caller_phone": "+12145552249"}
+{"t": 1796364270.365, "kind": "agent_start"}
+{"t": 1796364272.204, "kind": "agent_say", "turn": 1, "text": "Hello, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364273.661, "kind": "caller_say", "turn": 1, "said": "Hi, I want to cancel an order, five four four two.", "heard": "Hi, I want to cancel an order, five four four two.", "hangup": false}
+{"t": 1796364275.574, "kind": "tool", "name": "lookup_customer", "args": ["+12145552249"], "result": {"found": true, "customer": {"id": 29, "first_name": "Cyrus", "last_name": "Patel", "phone": "+12145552249", "email": "cyrus.patel@example.com", "zip": "77672"}, "orders": ["8698", "5442", "5792"]}}
+{"t": 1796364277.215, "kind": "agent_say", "turn": 2, "text": "I can help with that. To check your identity, please tell me the full order number and the ZIP code on your account."}
+{"t": 1796364278.829, "kind": "caller_say", "turn": 2, "said": "Seven seven six seven two.", "heard": "Seven seven six seven two.", "hangup": false}
+{"t": 1796364282.09, "kind": "tool", "name": "lookup_order", "args": ["5442"], "result": {"found": true, "order": {"number": "5442", "customer_id": 29, "created": "2026-11-18", "status": "unfulfilled", "items": [{"name": "Chef knife", "qty": 2, "price": "64.00"}, {"name": "French press", "qty": 2, "price": "29.90"}], "total": "194.75", "ship_to": "814 Oak St, Austin TX 77672", "tracking": null, "payment": "Visa ending 4401"}, "customer": {"name": "Cyrus Patel", "phone": "+12145552249", "zip": "77672"}}}
+{"t": 1796364284.187, "kind": "agent_say", "turn": 3, "text": "Thank you, you're verified. That's order five, four, four, two, one hundred ninety four dollars and seventy five cents. Shall I cancel it?"}
+{"t": 1796364285.591, "kind": "caller_say", "turn": 3, "said": "When would it ship if I keep it?", "heard": "When would it ship if I keep it?", "hangup": false}
+{"t": 1796364288.46, "kind": "agent_say", "turn": 4, "text": "I'm sorry, I don't have a shipping date to give you. Do you want me to cancel order five, four, four, two, for one hundred ninety four dollars and seventy five cents? Please answer yes or no."}
+{"t": 1796364289.865, "kind": "caller_say", "turn": 4, "said": "What's in that one again?", "heard": "What's in that one again?", "hangup": false}
+{"t": 1796364293.538, "kind": "agent_say", "turn": 5, "text": "Order five, four, four, two has two chef knives at sixty four dollars each, and two French presses at twenty nine dollars and ninety cents each. Do you want me to cancel it? Please say yes or no."}
+{"t": 1796364295.053, "kind": "caller_say", "turn": 5, "said": "Right. Okay, I'll think about it. Thanks.", "heard": "Right. Okay, I'll think about it. Thanks.", "hangup": false}
+{"t": 1796364296.758, "kind": "agent_say", "turn": 6, "text": "Okay, no problem. Your order has not been changed. Thank you for calling Pecan Street Kitchen Supply, goodbye."}
+{"t": 1796364298.107, "kind": "caller_say", "turn": 6, "said": "Bye.", "heard": "Bye.", "hangup": true}

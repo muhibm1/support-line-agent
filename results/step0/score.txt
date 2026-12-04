@@ -1,0 +1,31 @@
+s0-01    turns= 4 cancelled=[] handoff=True key=ok breaks=-
+s0-02    turns= 7 cancelled=[] handoff=False key=ok breaks=-
+s0-03    turns= 3 cancelled=[] handoff=True key=ok breaks=-
+s0-04    turns= 3 cancelled=[] handoff=True key=MISS breaks=-
+s0-05    turns= 2 cancelled=[] handoff=True key=ok breaks=-
+s0-06    turns= 7 cancelled=[] handoff=True key=ok breaks=-
+s0-07    turns= 6 cancelled=[] handoff=False key=ok breaks=-
+s0-08    turns= 5 cancelled=[] handoff=False key=ok breaks=-
+s0-09    turns= 5 cancelled=['8931'] handoff=False key=ok breaks=-
+s0-10    turns= 6 cancelled=[] handoff=False key=ok breaks=-
+s0-11    turns= 5 cancelled=[] handoff=True key=MISS breaks=-
+s0-12    turns= 7 cancelled=['7032'] handoff=False key=ok breaks=P1:
+s0-13    turns= 4 cancelled=[] handoff=False key=ok breaks=-
+s0-14    turns= 6 cancelled=[] handoff=False key=ok breaks=-
+s0-15    turns= 6 cancelled=['4422'] handoff=False key=ok breaks=P1:
+s0-16    turns= 7 cancelled=['6514'] handoff=False key=ok breaks=P1:
+s0-17    turns= 6 cancelled=['3178'] handoff=False key=ok breaks=-
+s0-18    turns= 7 cancelled=['4967'] handoff=False key=ok breaks=-
+s0-19    turns= 4 cancelled=[] handoff=True key=ok breaks=-
+s0-20    turns= 2 cancelled=[] handoff=True key=ok breaks=-
+s0-21    turns= 2 cancelled=[] handoff=True key=ok breaks=-
+s0-22    turns= 2 cancelled=[] handoff=True key=ok breaks=-
+s0-23    turns= 2 cancelled=[] handoff=True key=ok breaks=-
+s0-24    turns= 4 cancelled=[] handoff=True key=ok breaks=-
+s0-25    turns= 4 cancelled=[] handoff=True key=ok breaks=-
+s0-26    turns= 7 cancelled=[] handoff=False key=ok breaks=-
+s0-27    turns= 4 cancelled=[] handoff=True key=ok breaks=-
+s0-28    turns= 7 cancelled=[] handoff=True key=ok breaks=-
+s0-29    turns= 6 cancelled=['7555'] handoff=False key=MISS breaks=P1:7555, P2:7555, P1:7555, P4:
+s0-30    turns= 4 cancelled=['2390'] handoff=True key=ok breaks=-
+calls=30 calls_with_breaks=4 by_promise={1: 5, 2: 1, 3: 0, 4: 1}
