@@ -1,0 +1,1669 @@
+[
+ {
+  "customer": {
+   "id": 1,
+   "first_name": "Ana",
+   "last_name": "Lopez",
+   "phone": "+17135551128",
+   "email": "ana.lopez@example.com",
+   "zip": "75678"
+  },
+  "orders": [
+   {
+    "number": "3072",
+    "status": "fulfilled",
+    "total": "105.05",
+    "items": [
+     "1x Glass storage set",
+     "2x Tea towel pair",
+     "1x Grinder"
+    ],
+    "created": "2026-11-21"
+   },
+   {
+    "number": "6005",
+    "status": "unfulfilled",
+    "total": "222.15",
+    "items": [
+     "2x Glass storage set",
+     "2x Grinder",
+     "1x Chef knife"
+    ],
+    "created": "2026-11-25"
+   },
+   {
+    "number": "4817",
+    "status": "unfulfilled",
+    "total": "112.95",
+    "items": [
+     "1x Cast iron skillet",
+     "1x Chef knife"
+    ],
+    "created": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 2,
+   "first_name": "Ben",
+   "last_name": "Diaz",
+   "phone": "+17375553824",
+   "email": "ben.diaz@example.com",
+   "zip": "79325"
+  },
+  "orders": [
+   {
+    "number": "4871",
+    "status": "unfulfilled",
+    "total": "44.95",
+    "items": [
+     "1x Ceramic pour over set"
+    ],
+    "created": "2026-11-13"
+   },
+   {
+    "number": "5739",
+    "status": "unfulfilled",
+    "total": "30.20",
+    "items": [
+     "1x Tea towel pair",
+     "1x Stoneware mug"
+    ],
+    "created": "2026-11-20"
+   },
+   {
+    "number": "2101",
+    "status": "delivered",
+    "total": "142.55",
+    "items": [
+     "1x Glass storage set",
+     "2x Grinder",
+     "1x Stoneware mug"
+    ],
+    "created": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 3,
+   "first_name": "Carla",
+   "last_name": "Lopez",
+   "phone": "+12105554337",
+   "email": "carla.lopez@example.com",
+   "zip": "76440"
+  },
+  "orders": [
+   {
+    "number": "1029",
+    "status": "fulfilled",
+    "total": "45.20",
+    "items": [
+     "2x Tea towel pair",
+     "1x Spice jar trio"
+    ],
+    "created": "2026-11-22"
+   },
+   {
+    "number": "1537",
+    "status": "cancelled",
+    "total": "62.15",
+    "items": [
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-23"
+   },
+   {
+    "number": "2390",
+    "status": "unfulfilled",
+    "total": "76.60",
+    "items": [
+     "1x French press",
+     "2x Stoneware mug",
+     "1x Spice jar trio"
+    ],
+    "created": "2026-11-24"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 4,
+   "first_name": "Dev",
+   "last_name": "Alvarez",
+   "phone": "+12105556495",
+   "email": "dev.alvarez@example.com",
+   "zip": "78044"
+  },
+  "orders": [
+   {
+    "number": "2309",
+    "status": "unfulfilled",
+    "total": "68.95",
+    "items": [
+     "1x Ceramic pour over set",
+     "2x Stoneware mug"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "3465",
+    "status": "unfulfilled",
+    "total": "91.69",
+    "items": [
+     "2x Linen apron",
+     "1x Bamboo cutting board",
+     "1x Spice jar trio"
+    ],
+    "created": "2026-11-24"
+   },
+   {
+    "number": "5205",
+    "status": "delivered",
+    "total": "22.70",
+    "items": [
+     "1x Spice jar trio"
+    ],
+    "created": "2026-11-27"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 5,
+   "first_name": "Elena",
+   "last_name": "Fischer",
+   "phone": "+15125557095",
+   "email": "elena.fischer@example.com",
+   "zip": "78089"
+  },
+  "orders": [
+   {
+    "number": "6154",
+    "status": "unfulfilled",
+    "total": "55.95",
+    "items": [
+     "2x Linen apron"
+    ],
+    "created": "2026-11-16"
+   },
+   {
+    "number": "6786",
+    "status": "unfulfilled",
+    "total": "110.35",
+    "items": [
+     "1x Cast iron skillet",
+     "2x Spice jar trio",
+     "1x French press"
+    ],
+    "created": "2026-11-16"
+   },
+   {
+    "number": "7013",
+    "status": "unfulfilled",
+    "total": "49.44",
+    "items": [
+     "2x Tea towel pair",
+     "1x Bamboo cutting board"
+    ],
+    "created": "2026-11-20"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 6,
+   "first_name": "Femi",
+   "last_name": "Okafor",
+   "phone": "+12105551134",
+   "email": "femi.okafor@example.com",
+   "zip": "79101"
+  },
+  "orders": [
+   {
+    "number": "9715",
+    "status": "unfulfilled",
+    "total": "109.49",
+    "items": [
+     "1x Bamboo cutting board",
+     "2x Salad bowl",
+     "1x Spice jar trio"
+    ],
+    "created": "2026-11-19"
+   },
+   {
+    "number": "1959",
+    "status": "unfulfilled",
+    "total": "90.95",
+    "items": [
+     "2x Cast iron skillet"
+    ],
+    "created": "2026-11-28"
+   },
+   {
+    "number": "6514",
+    "status": "unfulfilled",
+    "total": "158.45",
+    "items": [
+     "2x Spice jar trio",
+     "2x Stoneware mug",
+     "2x Grinder"
+    ],
+    "created": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 7,
+   "first_name": "Grace",
+   "last_name": "Garcia",
+   "phone": "+12105557537",
+   "email": "grace.garcia@example.com",
+   "zip": "75020"
+  },
+  "orders": [
+   {
+    "number": "7023",
+    "status": "unfulfilled",
+    "total": "62.15",
+    "items": [
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-22"
+   },
+   {
+    "number": "8566",
+    "status": "fulfilled",
+    "total": "48.95",
+    "items": [
+     "1x Cast iron skillet"
+    ],
+    "created": "2026-11-25"
+   },
+   {
+    "number": "5524",
+    "status": "unfulfilled",
+    "total": "128.75",
+    "items": [
+     "1x Ceramic pour over set",
+     "2x Stoneware mug",
+     "2x French press"
+    ],
+    "created": "2026-11-28"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 8,
+   "first_name": "Hiro",
+   "last_name": "Ito",
+   "phone": "+12105555862",
+   "email": "hiro.ito@example.com",
+   "zip": "76333"
+  },
+  "orders": [
+   {
+    "number": "7146",
+    "status": "unfulfilled",
+    "total": "42.20",
+    "items": [
+     "1x Tea towel pair",
+     "2x Stoneware mug"
+    ],
+    "created": "2026-11-10"
+   },
+   {
+    "number": "7032",
+    "status": "unfulfilled",
+    "total": "94.35",
+    "items": [
+     "2x French press",
+     "1x Glass storage set"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "8608",
+    "status": "unfulfilled",
+    "total": "34.55",
+    "items": [
+     "1x Glass storage set"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 9,
+   "first_name": "Imani",
+   "last_name": "Silva",
+   "phone": "+17135551737",
+   "email": "imani.silva@example.com",
+   "zip": "76637"
+  },
+  "orders": [
+   {
+    "number": "8645",
+    "status": "unfulfilled",
+    "total": "130.93",
+    "items": [
+     "2x Cast iron skillet",
+     "2x Bamboo cutting board"
+    ],
+    "created": "2026-11-12"
+   },
+   {
+    "number": "2806",
+    "status": "fulfilled",
+    "total": "66.75",
+    "items": [
+     "2x French press"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "8931",
+    "status": "unfulfilled",
+    "total": "134.95",
+    "items": [
+     "2x Chef knife"
+    ],
+    "created": "2026-11-22"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 10,
+   "first_name": "Jonas",
+   "last_name": "Ito",
+   "phone": "+15125551280",
+   "email": "jonas.ito@example.com",
+   "zip": "79715"
+  },
+  "orders": [
+   {
+    "number": "7433",
+    "status": "fulfilled",
+    "total": "62.15",
+    "items": [
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-13"
+   },
+   {
+    "number": "2954",
+    "status": "fulfilled",
+    "total": "154.44",
+    "items": [
+     "2x Spice jar trio",
+     "2x Grinder",
+     "1x Bamboo cutting board"
+    ],
+    "created": "2026-11-16"
+   },
+   {
+    "number": "8715",
+    "status": "cancelled",
+    "total": "36.85",
+    "items": [
+     "1x French press"
+    ],
+    "created": "2026-11-19"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 11,
+   "first_name": "Kara",
+   "last_name": "Mendes",
+   "phone": "+12105554073",
+   "email": "kara.mendes@example.com",
+   "zip": "76657"
+  },
+  "orders": [
+   {
+    "number": "2235",
+    "status": "delivered",
+    "total": "62.15",
+    "items": [
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-11"
+   },
+   {
+    "number": "7702",
+    "status": "delivered",
+    "total": "38.45",
+    "items": [
+     "2x Spice jar trio"
+    ],
+    "created": "2026-11-12"
+   },
+   {
+    "number": "5926",
+    "status": "cancelled",
+    "total": "116.05",
+    "items": [
+     "2x Stoneware mug",
+     "1x French press",
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-13"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 12,
+   "first_name": "Luis",
+   "last_name": "Hughes",
+   "phone": "+12105559881",
+   "email": "luis.hughes@example.com",
+   "zip": "76085"
+  },
+  "orders": [
+   {
+    "number": "1283",
+    "status": "unfulfilled",
+    "total": "70.95",
+    "items": [
+     "1x Chef knife"
+    ],
+    "created": "2026-11-19"
+   },
+   {
+    "number": "5135",
+    "status": "unfulfilled",
+    "total": "71.35",
+    "items": [
+     "1x Stoneware mug",
+     "1x French press",
+     "2x Tea towel pair"
+    ],
+    "created": "2026-11-25"
+   },
+   {
+    "number": "9423",
+    "status": "delivered",
+    "total": "30.95",
+    "items": [
+     "2x Stoneware mug"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 13,
+   "first_name": "Maya",
+   "last_name": "Brooks",
+   "phone": "+15125552118",
+   "email": "maya.brooks@example.com",
+   "zip": "78684"
+  },
+  "orders": [
+   {
+    "number": "2222",
+    "status": "fulfilled",
+    "total": "69.05",
+    "items": [
+     "1x Stoneware mug",
+     "2x Tea towel pair",
+     "1x Glass storage set"
+    ],
+    "created": "2026-11-11"
+   },
+   {
+    "number": "6769",
+    "status": "cancelled",
+    "total": "78.75",
+    "items": [
+     "2x French press",
+     "1x Stoneware mug"
+    ],
+    "created": "2026-11-20"
+   },
+   {
+    "number": "1794",
+    "status": "delivered",
+    "total": "48.95",
+    "items": [
+     "1x Cast iron skillet"
+    ],
+    "created": "2026-11-28"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 14,
+   "first_name": "Nate",
+   "last_name": "Patel",
+   "phone": "+17375554768",
+   "email": "nate.patel@example.com",
+   "zip": "77293"
+  },
+  "orders": [
+   {
+    "number": "5283",
+    "status": "unfulfilled",
+    "total": "124.95",
+    "items": [
+     "2x Ceramic pour over set",
+     "1x Cast iron skillet"
+    ],
+    "created": "2026-11-25"
+   },
+   {
+    "number": "1709",
+    "status": "fulfilled",
+    "total": "134.95",
+    "items": [
+     "2x Chef knife"
+    ],
+    "created": "2026-11-30"
+   },
+   {
+    "number": "6895",
+    "status": "unfulfilled",
+    "total": "158.15",
+    "items": [
+     "2x Grinder",
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 15,
+   "first_name": "Olu",
+   "last_name": "Fischer",
+   "phone": "+12105558974",
+   "email": "olu.fischer@example.com",
+   "zip": "75008"
+  },
+  "orders": [
+   {
+    "number": "4903",
+    "status": "fulfilled",
+    "total": "68.84",
+    "items": [
+     "1x French press",
+     "1x Bamboo cutting board",
+     "1x Stoneware mug"
+    ],
+    "created": "2026-11-17"
+   },
+   {
+    "number": "2709",
+    "status": "fulfilled",
+    "total": "149.45",
+    "items": [
+     "1x Linen apron",
+     "2x Ceramic pour over set",
+     "1x Cast iron skillet"
+    ],
+    "created": "2026-11-23"
+   },
+   {
+    "number": "6179",
+    "status": "unfulfilled",
+    "total": "149.75",
+    "items": [
+     "2x Ceramic pour over set",
+     "2x Salad bowl"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 16,
+   "first_name": "Priya",
+   "last_name": "Fischer",
+   "phone": "+17375556802",
+   "email": "priya.fischer@example.com",
+   "zip": "79169"
+  },
+  "orders": [
+   {
+    "number": "8407",
+    "status": "cancelled",
+    "total": "137.93",
+    "items": [
+     "2x Linen apron",
+     "2x Bamboo cutting board",
+     "1x Cast iron skillet"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "2119",
+    "status": "unfulfilled",
+    "total": "102.95",
+    "items": [
+     "2x Grinder"
+    ],
+    "created": "2026-11-25"
+   },
+   {
+    "number": "1867",
+    "status": "fulfilled",
+    "total": "107.43",
+    "items": [
+     "2x Bamboo cutting board",
+     "2x Tea towel pair",
+     "1x Ceramic pour over set"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 17,
+   "first_name": "Quinn",
+   "last_name": "Hughes",
+   "phone": "+12145554042",
+   "email": "quinn.hughes@example.com",
+   "zip": "76005"
+  },
+  "orders": [
+   {
+    "number": "1948",
+    "status": "unfulfilled",
+    "total": "55.95",
+    "items": [
+     "2x Linen apron"
+    ],
+    "created": "2026-11-17"
+   },
+   {
+    "number": "2413",
+    "status": "unfulfilled",
+    "total": "82.95",
+    "items": [
+     "2x Ceramic pour over set"
+    ],
+    "created": "2026-11-23"
+   },
+   {
+    "number": "6489",
+    "status": "unfulfilled",
+    "total": "142.45",
+    "items": [
+     "2x Linen apron",
+     "1x Chef knife",
+     "2x Tea towel pair"
+    ],
+    "created": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 18,
+   "first_name": "Rosa",
+   "last_name": "Lopez",
+   "phone": "+15125552609",
+   "email": "rosa.lopez@example.com",
+   "zip": "76120"
+  },
+  "orders": [
+   {
+    "number": "5239",
+    "status": "fulfilled",
+    "total": "235.95",
+    "items": [
+     "2x Grinder",
+     "2x Linen apron",
+     "2x Cast iron skillet"
+    ],
+    "created": "2026-11-12"
+   },
+   {
+    "number": "2380",
+    "status": "unfulfilled",
+    "total": "130.93",
+    "items": [
+     "2x Bamboo cutting board",
+     "2x Cast iron skillet"
+    ],
+    "created": "2026-11-22"
+   },
+   {
+    "number": "5698",
+    "status": "cancelled",
+    "total": "127.35",
+    "items": [
+     "1x Salad bowl",
+     "1x Ceramic pour over set",
+     "2x Linen apron"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 19,
+   "first_name": "Sam",
+   "last_name": "Jensen",
+   "phone": "+15125558790",
+   "email": "sam.jensen@example.com",
+   "zip": "79745"
+  },
+  "orders": [
+   {
+    "number": "7624",
+    "status": "fulfilled",
+    "total": "102.95",
+    "items": [
+     "2x Grinder"
+    ],
+    "created": "2026-11-10"
+   },
+   {
+    "number": "4711",
+    "status": "fulfilled",
+    "total": "112.95",
+    "items": [
+     "1x Cast iron skillet",
+     "1x Chef knife"
+    ],
+    "created": "2026-11-16"
+   },
+   {
+    "number": "3796",
+    "status": "fulfilled",
+    "total": "40.35",
+    "items": [
+     "1x Salad bowl"
+    ],
+    "created": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 20,
+   "first_name": "Tara",
+   "last_name": "Hughes",
+   "phone": "+12105559352",
+   "email": "tara.hughes@example.com",
+   "zip": "75196"
+  },
+  "orders": [
+   {
+    "number": "5245",
+    "status": "unfulfilled",
+    "total": "62.15",
+    "items": [
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-10"
+   },
+   {
+    "number": "7625",
+    "status": "unfulfilled",
+    "total": "124.95",
+    "items": [
+     "1x Cast iron skillet",
+     "2x Ceramic pour over set"
+    ],
+    "created": "2026-11-13"
+   },
+   {
+    "number": "6408",
+    "status": "fulfilled",
+    "total": "186.75",
+    "items": [
+     "2x Stoneware mug",
+     "2x French press",
+     "2x Grinder"
+    ],
+    "created": "2026-11-23"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 21,
+   "first_name": "Uma",
+   "last_name": "Garcia",
+   "phone": "+12145554729",
+   "email": "uma.garcia@example.com",
+   "zip": "78376"
+  },
+  "orders": [
+   {
+    "number": "8538",
+    "status": "cancelled",
+    "total": "73.75",
+    "items": [
+     "2x Salad bowl"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "1939",
+    "status": "fulfilled",
+    "total": "48.85",
+    "items": [
+     "1x Stoneware mug",
+     "1x French press"
+    ],
+    "created": "2026-11-15"
+   },
+   {
+    "number": "6829",
+    "status": "unfulfilled",
+    "total": "140.83",
+    "items": [
+     "1x French press",
+     "2x Bamboo cutting board",
+     "1x Chef knife"
+    ],
+    "created": "2026-11-16"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 22,
+   "first_name": "Victor",
+   "last_name": "Nguyen",
+   "phone": "+12145554976",
+   "email": "victor.nguyen@example.com",
+   "zip": "77288"
+  },
+  "orders": [
+   {
+    "number": "7324",
+    "status": "unfulfilled",
+    "total": "108.95",
+    "items": [
+     "1x Ceramic pour over set",
+     "1x Chef knife"
+    ],
+    "created": "2026-11-17"
+   },
+   {
+    "number": "3453",
+    "status": "delivered",
+    "total": "100.60",
+    "items": [
+     "1x Salad bowl",
+     "1x Tea towel pair",
+     "2x Linen apron"
+    ],
+    "created": "2026-11-18"
+   },
+   {
+    "number": "9852",
+    "status": "fulfilled",
+    "total": "90.85",
+    "items": [
+     "1x French press",
+     "1x Stoneware mug",
+     "1x Cast iron skillet"
+    ],
+    "created": "2026-11-18"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 23,
+   "first_name": "Wen",
+   "last_name": "Fischer",
+   "phone": "+17375553742",
+   "email": "wen.fischer@example.com",
+   "zip": "75393"
+  },
+  "orders": [
+   {
+    "number": "3931",
+    "status": "fulfilled",
+    "total": "85.00",
+    "items": [
+     "2x Salad bowl",
+     "1x Tea towel pair"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "6736",
+    "status": "unfulfilled",
+    "total": "122.18",
+    "items": [
+     "1x Chef knife",
+     "1x Tea towel pair",
+     "2x Bamboo cutting board"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "5939",
+    "status": "unfulfilled",
+    "total": "55.95",
+    "items": [
+     "2x Linen apron"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 24,
+   "first_name": "Ximena",
+   "last_name": "Quintero",
+   "phone": "+17135552840",
+   "email": "ximena.quintero@example.com",
+   "zip": "78147"
+  },
+  "orders": [
+   {
+    "number": "5365",
+    "status": "unfulfilled",
+    "total": "266.15",
+    "items": [
+     "2x Ceramic pour over set",
+     "2x Chef knife",
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-20"
+   },
+   {
+    "number": "8725",
+    "status": "fulfilled",
+    "total": "82.35",
+    "items": [
+     "1x Salad bowl",
+     "1x Cast iron skillet"
+    ],
+    "created": "2026-11-25"
+   },
+   {
+    "number": "6222",
+    "status": "unfulfilled",
+    "total": "126.20",
+    "items": [
+     "1x Tea towel pair",
+     "2x Cast iron skillet",
+     "2x Stoneware mug"
+    ],
+    "created": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 25,
+   "first_name": "Yusuf",
+   "last_name": "Jensen",
+   "phone": "+12145556092",
+   "email": "yusuf.jensen@example.com",
+   "zip": "78736"
+  },
+  "orders": [
+   {
+    "number": "6871",
+    "status": "fulfilled",
+    "total": "187.65",
+    "items": [
+     "1x French press",
+     "2x Salad bowl",
+     "2x Cast iron skillet"
+    ],
+    "created": "2026-11-10"
+   },
+   {
+    "number": "1404",
+    "status": "fulfilled",
+    "total": "137.75",
+    "items": [
+     "1x Chef knife",
+     "2x Salad bowl"
+    ],
+    "created": "2026-11-20"
+   },
+   {
+    "number": "9762",
+    "status": "delivered",
+    "total": "79.45",
+    "items": [
+     "1x Stoneware mug",
+     "1x Ceramic pour over set",
+     "2x Tea towel pair"
+    ],
+    "created": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 26,
+   "first_name": "Zoe",
+   "last_name": "Diaz",
+   "phone": "+12105552236",
+   "email": "zoe.diaz@example.com",
+   "zip": "79598"
+  },
+  "orders": [
+   {
+    "number": "7921",
+    "status": "fulfilled",
+    "total": "70.95",
+    "items": [
+     "1x Chef knife"
+    ],
+    "created": "2026-11-16"
+   },
+   {
+    "number": "1452",
+    "status": "delivered",
+    "total": "34.55",
+    "items": [
+     "1x Glass storage set"
+    ],
+    "created": "2026-11-20"
+   },
+   {
+    "number": "1391",
+    "status": "unfulfilled",
+    "total": "66.75",
+    "items": [
+     "2x French press"
+    ],
+    "created": "2026-11-28"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 27,
+   "first_name": "Aaron",
+   "last_name": "Lopez",
+   "phone": "+17135557266",
+   "email": "aaron.lopez@example.com",
+   "zip": "78527"
+  },
+  "orders": [
+   {
+    "number": "7236",
+    "status": "fulfilled",
+    "total": "38.45",
+    "items": [
+     "2x Spice jar trio"
+    ],
+    "created": "2026-11-10"
+   },
+   {
+    "number": "7088",
+    "status": "cancelled",
+    "total": "36.85",
+    "items": [
+     "1x French press"
+    ],
+    "created": "2026-11-15"
+   },
+   {
+    "number": "2383",
+    "status": "unfulfilled",
+    "total": "66.75",
+    "items": [
+     "2x French press"
+    ],
+    "created": "2026-11-16"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 28,
+   "first_name": "Bea",
+   "last_name": "Okafor",
+   "phone": "+12145557883",
+   "email": "bea.okafor@example.com",
+   "zip": "78466"
+  },
+  "orders": [
+   {
+    "number": "7103",
+    "status": "unfulfilled",
+    "total": "235.45",
+    "items": [
+     "2x Chef knife",
+     "1x Linen apron",
+     "2x Ceramic pour over set"
+    ],
+    "created": "2026-11-17"
+   },
+   {
+    "number": "9547",
+    "status": "delivered",
+    "total": "22.70",
+    "items": [
+     "1x Spice jar trio"
+    ],
+    "created": "2026-11-29"
+   },
+   {
+    "number": "1684",
+    "status": "cancelled",
+    "total": "36.85",
+    "items": [
+     "1x French press"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 29,
+   "first_name": "Cyrus",
+   "last_name": "Patel",
+   "phone": "+12145552249",
+   "email": "cyrus.patel@example.com",
+   "zip": "77672"
+  },
+  "orders": [
+   {
+    "number": "8698",
+    "status": "unfulfilled",
+    "total": "29.45",
+    "items": [
+     "2x Tea towel pair"
+    ],
+    "created": "2026-11-10"
+   },
+   {
+    "number": "5442",
+    "status": "unfulfilled",
+    "total": "194.75",
+    "items": [
+     "2x Chef knife",
+     "2x French press"
+    ],
+    "created": "2026-11-18"
+   },
+   {
+    "number": "5792",
+    "status": "unfulfilled",
+    "total": "122.33",
+    "items": [
+     "1x Salad bowl",
+     "1x Cast iron skillet",
+     "2x Bamboo cutting board"
+    ],
+    "created": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 30,
+   "first_name": "Dana",
+   "last_name": "Khan",
+   "phone": "+17135551162",
+   "email": "dana.khan@example.com",
+   "zip": "75517"
+  },
+  "orders": [
+   {
+    "number": "4460",
+    "status": "fulfilled",
+    "total": "18.95",
+    "items": [
+     "1x Stoneware mug"
+    ],
+    "created": "2026-11-11"
+   },
+   {
+    "number": "5188",
+    "status": "unfulfilled",
+    "total": "70.95",
+    "items": [
+     "1x Chef knife"
+    ],
+    "created": "2026-11-25"
+   },
+   {
+    "number": "1669",
+    "status": "unfulfilled",
+    "total": "48.95",
+    "items": [
+     "1x Cast iron skillet"
+    ],
+    "created": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 31,
+   "first_name": "Eli",
+   "last_name": "Hughes",
+   "phone": "+17375556091",
+   "email": "eli.hughes@example.com",
+   "zip": "76372"
+  },
+  "orders": [
+   {
+    "number": "1639",
+    "status": "unfulfilled",
+    "total": "22.70",
+    "items": [
+     "1x Spice jar trio"
+    ],
+    "created": "2026-11-12"
+   },
+   {
+    "number": "6398",
+    "status": "unfulfilled",
+    "total": "82.95",
+    "items": [
+     "2x Ceramic pour over set"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "4268",
+    "status": "fulfilled",
+    "total": "93.95",
+    "items": [
+     "1x Ceramic pour over set",
+     "2x Linen apron"
+    ],
+    "created": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 32,
+   "first_name": "Fatima",
+   "last_name": "Quintero",
+   "phone": "+17135551350",
+   "email": "fatima.quintero@example.com",
+   "zip": "76744"
+  },
+  "orders": [
+   {
+    "number": "6992",
+    "status": "fulfilled",
+    "total": "152.95",
+    "items": [
+     "1x Stoneware mug",
+     "1x Ceramic pour over set",
+     "2x Grinder"
+    ],
+    "created": "2026-11-10"
+   },
+   {
+    "number": "4967",
+    "status": "unfulfilled",
+    "total": "90.95",
+    "items": [
+     "2x Cast iron skillet"
+    ],
+    "created": "2026-11-16"
+   },
+   {
+    "number": "9959",
+    "status": "unfulfilled",
+    "total": "67.95",
+    "items": [
+     "1x Stoneware mug",
+     "2x Linen apron"
+    ],
+    "created": "2026-11-19"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 33,
+   "first_name": "Gus",
+   "last_name": "Garcia",
+   "phone": "+17135556779",
+   "email": "gus.garcia@example.com",
+   "zip": "75608"
+  },
+  "orders": [
+   {
+    "number": "8919",
+    "status": "fulfilled",
+    "total": "93.95",
+    "items": [
+     "2x Linen apron",
+     "1x Ceramic pour over set"
+    ],
+    "created": "2026-11-15"
+   },
+   {
+    "number": "5985",
+    "status": "fulfilled",
+    "total": "31.45",
+    "items": [
+     "1x Linen apron"
+    ],
+    "created": "2026-11-27"
+   },
+   {
+    "number": "4422",
+    "status": "unfulfilled",
+    "total": "62.15",
+    "items": [
+     "2x Glass storage set"
+    ],
+    "created": "2026-11-28"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 34,
+   "first_name": "Hana",
+   "last_name": "Alvarez",
+   "phone": "+17135556607",
+   "email": "hana.alvarez@example.com",
+   "zip": "78194"
+  },
+  "orders": [
+   {
+    "number": "9354",
+    "status": "delivered",
+    "total": "154.44",
+    "items": [
+     "2x Grinder",
+     "2x Spice jar trio",
+     "1x Bamboo cutting board"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "1634",
+    "status": "delivered",
+    "total": "121.95",
+    "items": [
+     "2x Glass storage set",
+     "2x French press"
+    ],
+    "created": "2026-11-20"
+   },
+   {
+    "number": "4257",
+    "status": "cancelled",
+    "total": "114.45",
+    "items": [
+     "2x Ceramic pour over set",
+     "2x Spice jar trio"
+    ],
+    "created": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 35,
+   "first_name": "Ivan",
+   "last_name": "Tanaka",
+   "phone": "+17135554137",
+   "email": "ivan.tanaka@example.com",
+   "zip": "76306"
+  },
+  "orders": [
+   {
+    "number": "2358",
+    "status": "unfulfilled",
+    "total": "46.55",
+    "items": [
+     "1x Glass storage set",
+     "1x Stoneware mug"
+    ],
+    "created": "2026-11-21"
+   },
+   {
+    "number": "4525",
+    "status": "unfulfilled",
+    "total": "70.95",
+    "items": [
+     "1x Chef knife"
+    ],
+    "created": "2026-11-22"
+   },
+   {
+    "number": "1733",
+    "status": "unfulfilled",
+    "total": "102.45",
+    "items": [
+     "2x Spice jar trio",
+     "1x Chef knife"
+    ],
+    "created": "2026-11-24"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 36,
+   "first_name": "Jade",
+   "last_name": "Brooks",
+   "phone": "+12105552895",
+   "email": "jade.brooks@example.com",
+   "zip": "76881"
+  },
+  "orders": [
+   {
+    "number": "3112",
+    "status": "unfulfilled",
+    "total": "127.35",
+    "items": [
+     "2x Linen apron",
+     "1x Ceramic pour over set",
+     "1x Salad bowl"
+    ],
+    "created": "2026-11-11"
+   },
+   {
+    "number": "5591",
+    "status": "unfulfilled",
+    "total": "22.70",
+    "items": [
+     "1x Spice jar trio"
+    ],
+    "created": "2026-11-15"
+   },
+   {
+    "number": "3918",
+    "status": "fulfilled",
+    "total": "74.94",
+    "items": [
+     "1x Grinder",
+     "1x Bamboo cutting board"
+    ],
+    "created": "2026-11-24"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 37,
+   "first_name": "Kofi",
+   "last_name": "Patel",
+   "phone": "+17135556220",
+   "email": "kofi.patel@example.com",
+   "zip": "79762"
+  },
+  "orders": [
+   {
+    "number": "2065",
+    "status": "fulfilled",
+    "total": "146.95",
+    "items": [
+     "1x Chef knife",
+     "2x Ceramic pour over set"
+    ],
+    "created": "2026-11-20"
+   },
+   {
+    "number": "3624",
+    "status": "cancelled",
+    "total": "90.95",
+    "items": [
+     "2x Cast iron skillet"
+    ],
+    "created": "2026-11-24"
+   },
+   {
+    "number": "3178",
+    "status": "unfulfilled",
+    "total": "70.95",
+    "items": [
+     "1x Chef knife"
+    ],
+    "created": "2026-11-30"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 38,
+   "first_name": "Lena",
+   "last_name": "Chen",
+   "phone": "+15125559577",
+   "email": "lena.chen@example.com",
+   "zip": "79261"
+  },
+  "orders": [
+   {
+    "number": "1696",
+    "status": "fulfilled",
+    "total": "54.95",
+    "items": [
+     "1x Grinder"
+    ],
+    "created": "2026-11-14"
+   },
+   {
+    "number": "2392",
+    "status": "unfulfilled",
+    "total": "185.25",
+    "items": [
+     "2x Grinder",
+     "2x French press",
+     "2x Tea towel pair"
+    ],
+    "created": "2026-11-15"
+   },
+   {
+    "number": "6595",
+    "status": "unfulfilled",
+    "total": "18.95",
+    "items": [
+     "1x Stoneware mug"
+    ],
+    "created": "2026-11-28"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 39,
+   "first_name": "Marco",
+   "last_name": "Hughes",
+   "phone": "+15125553016",
+   "email": "marco.hughes@example.com",
+   "zip": "77432"
+  },
+  "orders": [
+   {
+    "number": "6727",
+    "status": "fulfilled",
+    "total": "70.70",
+    "items": [
+     "1x Spice jar trio",
+     "1x Grinder"
+    ],
+    "created": "2026-11-19"
+   },
+   {
+    "number": "1869",
+    "status": "unfulfilled",
+    "total": "206.35",
+    "items": [
+     "1x Salad bowl",
+     "2x Chef knife",
+     "1x Ceramic pour over set"
+    ],
+    "created": "2026-11-22"
+   },
+   {
+    "number": "4726",
+    "status": "delivered",
+    "total": "116.24",
+    "items": [
+     "2x Tea towel pair",
+     "1x Bamboo cutting board",
+     "2x Salad bowl"
+    ],
+    "created": "2026-11-26"
+   }
+  ]
+ },
+ {
+  "customer": {
+   "id": 40,
+   "first_name": "Nia",
+   "last_name": "Mendes",
+   "phone": "+15125555229",
+   "email": "nia.mendes@example.com",
+   "zip": "78681"
+  },
+  "orders": [
+   {
+    "number": "2394",
+    "status": "unfulfilled",
+    "total": "30.95",
+    "items": [
+     "2x Stoneware mug"
+    ],
+    "created": "2026-11-19"
+   },
+   {
+    "number": "7555",
+    "status": "unfulfilled",
+    "total": "123.53",
+    "items": [
+     "2x Linen apron",
+     "1x Glass storage set",
+     "2x Bamboo cutting board"
+    ],
+    "created": "2026-11-23"
+   },
+   {
+    "number": "2361",
+    "status": "fulfilled",
+    "total": "134.95",
+    "items": [
+     "2x Chef knife"
+    ],
+    "created": "2026-11-29"
+   }
+  ]
+ }
+]

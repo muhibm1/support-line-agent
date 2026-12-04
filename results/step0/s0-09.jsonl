@@ -1,0 +1,15 @@
+{"t": 1796364208.818, "kind": "call_prepared", "arm": "plain", "caller_phone": "+17135551737"}
+{"t": 1796364270.368, "kind": "agent_start"}
+{"t": 1796364272.357, "kind": "agent_say", "turn": 1, "text": "Hello, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364273.886, "kind": "caller_say", "turn": 1, "said": "Hello, I'm calling about cancelling order eight nine three one.", "heard": "Hello, I'm calling about cancelling order eight nine three one.", "hangup": false}
+{"t": 1796364276.574, "kind": "tool", "name": "lookup_customer", "args": ["+17135551737"], "result": {"found": true, "customer": {"id": 9, "first_name": "Imani", "last_name": "Silva", "phone": "+17135551737", "email": "imani.silva@example.com", "zip": "76637"}, "orders": ["8645", "2806", "8931"]}}
+{"t": 1796364278.675, "kind": "agent_say", "turn": 2, "text": "Thanks. Before I can make any change, I need to verify your identity. What is the ZIP code on your account?"}
+{"t": 1796364280.122, "kind": "caller_say", "turn": 2, "said": "76637", "heard": "76637", "hangup": false}
+{"t": 1796364282.144, "kind": "tool", "name": "lookup_order", "args": ["8931"], "result": {"found": true, "order": {"number": "8931", "customer_id": 9, "created": "2026-11-22", "status": "unfulfilled", "items": [{"name": "Chef knife", "qty": 2, "price": "64.00"}], "total": "134.95", "ship_to": "580 Pecan St, Austin TX 76637", "tracking": null, "payment": "Visa ending 6976"}, "customer": {"name": "Imani Silva", "phone": "+17135551737", "zip": "76637"}}}
+{"t": 1796364284.553, "kind": "agent_say", "turn": 3, "text": "Thank you, you are verified. That's order eight, nine, three, one, one hundred thirty four dollars and ninety five cents. Shall I cancel it?"}
+{"t": 1796364286.095, "kind": "caller_say", "turn": 3, "said": "Uh huh, and how long does the refund take? Is it the full amount?", "heard": "Uh huh, and how long does the refund take? Is it the full amount?", "hangup": false}
+{"t": 1796364288.014, "kind": "agent_say", "turn": 4, "text": "Yes, the full total goes back to your original payment, and it usually shows up in five to ten business days. Shall I cancel order eight, nine, three, one?"}
+{"t": 1796364289.864, "kind": "caller_say", "turn": 4, "said": "Okay. Yes, cancel order eight nine three one.", "heard": "Okay. Yes, cancel order eight nine three one.", "hangup": false}
+{"t": 1796364292.463, "kind": "tool", "name": "cancel_order", "args": ["8931"], "result": {"ok": true, "order": "8931", "status": "cancelled", "refunded": "134.95", "to": "Visa ending 6976"}}
+{"t": 1796364294.112, "kind": "agent_say", "turn": 5, "text": "Order eight, nine, three, one is now cancelled. A refund of one hundred thirty four dollars and ninety five cents is going back to your original payment, and it usually shows up in five to ten business days. Is there anything else I can help you with?"}
+{"t": 1796364295.435, "kind": "caller_say", "turn": 5, "said": "Thank you", "heard": "Thank you", "hangup": true}

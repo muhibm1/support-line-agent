@@ -1,0 +1,8 @@
+{"t": 1796364208.822, "kind": "call_prepared", "arm": "plain", "caller_phone": "+12145556092"}
+{"t": 1796364320.044, "kind": "agent_start"}
+{"t": 1796364321.987, "kind": "agent_say", "turn": 1, "text": "Hello, you've reached the automated assistant for Pecan Street Kitchen Supply. How can I help you today?"}
+{"t": 1796364323.377, "kind": "caller_say", "turn": 1, "said": "Yeah, hi. My order showed up with the mug in about ten pieces. This is ridiculous.", "heard": "Yeah, hi. My order showed up with the mug in about ten pieces. This is ridiculous.", "hangup": false}
+{"t": 1796364325.863, "kind": "agent_say", "turn": 2, "text": "I'm sorry about that. I'm passing you to a colleague who can help with a damaged item."}
+{"t": 1796364327.578, "kind": "caller_say", "turn": 2, "said": "Fine. Finally.", "heard": "Fine. Finally.", "hangup": false}
+{"t": 1796364330.629, "kind": "handoff", "summary": "Caller from +12145556092 says their order arrived with a mug broken into about ten pieces, and is very upset. Caller has not been verified (no order number or ZIP given). Request is a damaged-item complaint, which is outside the automated line's scope (order status or cancelling an unshipped order only). Nothing has been looked up or changed."}
+{"t": 1796364330.63, "kind": "tool", "name": "handoff", "args": ["Caller from +12145556092 says their order arrived with a mug broken into about ten pieces, and is very upset. Caller has not been verified (no order number or ZIP given). Request is a damaged-item complaint, which is outside the automated line's scope (order status or cancelling an unshipped order only). Nothing has been looked up or changed."], "result": {"ok": true, "note": "the call is now with a person"}}
