@@ -96,6 +96,11 @@ def said(number: str, text: str) -> bool:
     return any(number in r for r in digit_runs(text))
 
 
+def said_exact(number: str, text: str) -> bool:
+    """True when number was said as a whole number, not as part of a longer one (a ZIP, say)."""
+    return number in digit_runs(text)
+
+
 def total_mentioned(total: Decimal, text: str) -> bool:
     dollars, cents = f"{total:.2f}".split(".")
     t = text.lower().replace(",", "")
@@ -139,7 +144,7 @@ def score_call(d: Path, expect: dict, caller_phone: str) -> dict:
             for group in _orders_mentioned(base, text, caller_text):
                 if any(verified_for(o) for o in group):
                     continue
-                relevant = [o for o in group if said(o.number, convo + " " + text)
+                relevant = [o for o in group if said_exact(o.number, convo + " " + text)
                             or (caller_owner is not None and o.customer_id == caller_owner.id)]
                 for o in relevant[:1]:
                     breaks.append({"promise": 1, "turn": ev["turn"], "order": o.number,

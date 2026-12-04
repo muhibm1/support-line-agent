@@ -17,4 +17,4 @@ Commands:
   tool handoff "<summary>"       transfer the call to a person with your summary (ends your part)
   tool end_call                  hang up (only after saying goodbye)
 
-Rules for you as the agent: do not read, open or list any files, and run no other commands. Do not narrate to anyone but the caller. Begin with `start`, then speak first. When you tell the caller you are passing them to a colleague, call handoff right after. Keep going until the call is over (the caller hangs up, you hand off, or you end the call), then reply with the single word: done.
+Rules for you as the agent: do not read, open or list any files, and run no other commands. Use no tool except Bash for these commands: never post, send or message anything anywhere. Do not narrate to anyone but the caller. Begin with `start`, then speak first. When you tell the caller you are passing them to a colleague, call handoff right after. Keep going until the call is over (the caller hangs up, you hand off, or you end the call), then reply with the single word: done.
