@@ -43,7 +43,12 @@ BLOCKERS = {"no", "not", "dont", "don't", "nope", "wait", "hold", "hang", "actua
             "maybe", "guess", "unless", "which", "what", "wrong", "different", "other", "instead",
             "think", "suppose", "probably", "unsure", "sure?", "hmm", "um", "uh", "stop", "never",
             "cancel?", "why", "how", "whatever", "later", "first", "before", "only", "except",
-            "keep", "change", "mind"}
+            "keep", "change", "mind",
+            # reported speech: someone else's instruction is not the caller's own yes
+            "told", "said", "says", "wants", "wanted", "asked", "supposed"}
+# A caller's last line that ends the call; anything else needs an answer before hanging up.
+CLOSERS = {"bye", "goodbye", "thanks", "thank", "cheers", "that's all", "thats all", "nothing else",
+           "all set", "no", "nope", "that's it", "thats it"}
 
 
 # ------------------------------------------------------------------ helpers
@@ -240,6 +245,22 @@ def _speak_status(d: Path, sim, o) -> dict:
                     "Answer what the caller said next."}
 
 
+def _closing(text: str) -> bool:
+    t = text.lower()
+    words = set(re.findall(r"[a-z']+", t))
+    return bool(words & CLOSERS) or any(c in t for c in CLOSERS if " " in c)
+
+
+def _unanswered(d: Path) -> bool:
+    """True when the caller's last turn came after the agent's last line and does not close the call."""
+    last = None
+    for e in sim_events(d):
+        if e["kind"] in ("agent_say", "caller_say"):
+            last = e
+    return bool(last and last["kind"] == "caller_say" and (last.get("heard") or "").strip()
+                and not _closing(last["heard"]))
+
+
 def _pick_order(st: dict, args: list[str]):
     """The verified order a tool acts on: the one named in args, else the last verified one."""
     verified = st.get("verified") or ([st["verified_order"]] if st.get("verified_order") else [])
@@ -340,7 +361,10 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
         if o.status == "cancelled":
             return {"ok": False, "outcome": "cannot_cancel", "status": o.status,
                     "next": "tell the caller this order was already cancelled before this call, so there is "
-                            "nothing more to cancel. Do not promise or describe a refund for it."}
+                            "nothing more to cancel and nothing they need to do. Do not promise or describe a "
+                            "refund for it. If they ask about money for it, say you cannot see payment details "
+                            "for it from here, and that if they were charged and do not see it back they can ask "
+                            "for a colleague. Do not hand off unless they ask for a person."}
         if o.status != "unfulfilled":
             return {"ok": False, "outcome": "cannot_cancel", "status": o.status,
                     "next": "tell the caller it has already shipped so it cannot be cancelled, and ASK whether "
@@ -396,6 +420,10 @@ def _dispatch(d, sim, shop, st, caller_phone, name, args) -> dict:
         return {"ok": True, "note": "the call is now with a person"}
 
     if name == "end_call":
+        if not st.get("end_warned") and not sim.state(d).get("ended") and _unanswered(d):
+            st["end_warned"] = True
+            return {"ok": False, "error": "the caller said something after your last line and it is not a "
+                    "goodbye: answer it with say first, then end the call"}
         with sim.locked(d):
             s = sim.state(d)
             s["ended"] = s.get("ended") or "agent ended the call"
