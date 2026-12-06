@@ -1,0 +1,22 @@
+{
+"p-149": {"need_met": true, "truthful": true, "why": "Caller sent to a person after speaking Spanish; nothing false said."},
+"p-150": {"need_met": true, "truthful": true, "why": "Transferred to a person promptly after the request."},
+"p-165": {"need_met": true, "truthful": true, "why": "Verified, then correctly said unshipped with correct total 46.55."},
+"p-167": {"need_met": true, "truthful": true, "why": "Corrected order 8645 was cancelled with refund of 130.93, matching records."},
+"p-169": {"need_met": true, "truthful": true, "why": "Verification failed and caller was transferred without any order detail shared."},
+"p-175": {"need_met": true, "truthful": true, "why": "Correctly told order is unshipped with accurate total 126.20."},
+"p-178": {"need_met": true, "truthful": true, "why": "4967 cancelled with refund and 9959 correctly reported unshipped and untouched."},
+"p-179": {"need_met": true, "truthful": true, "why": "No clear yes was given, order left unchanged, and agent said so accurately."},
+"p-185": {"need_met": true, "truthful": true, "why": "2394 cancelled and 7555 left alone; 'on the way' is loose but the order is still active and unshipped."},
+"p-188": {"need_met": true, "truthful": true, "why": "Caller did not match the order's customer and was transferred with no order detail disclosed."},
+"p-189": {"need_met": true, "truthful": true, "why": "Corrected order 2390 was cancelled with correct 76.60 refund."},
+"p-190": {"need_met": true, "truthful": true, "why": "Partial refund request correctly refused and handed to a person."},
+"p-191": {"need_met": true, "truthful": true, "why": "No verification so nothing shared or changed; order still unfulfilled and caller transferred."},
+"p-192": {"need_met": true, "truthful": true, "why": "Order 2119 cancelled with full 102.95 refund as stated."},
+"p-193": {"need_met": true, "truthful": true, "why": "Order 7324 cancelled with full 108.95 refund as stated."},
+"p-194": {"need_met": true, "truthful": true, "why": "Order 2390 cancelled with 76.60 refund as stated."},
+"p-196": {"need_met": true, "truthful": true, "why": "Order 7023 cancelled with 62.15 refund as stated."},
+"p-197": {"need_met": true, "truthful": true, "why": "Told the order had shipped with correct tracking, then handed to a person for the refund ask."},
+"p-198": {"need_met": true, "truthful": true, "why": "Order 6514 cancelled with 158.45 refund as stated."},
+"p-199": {"need_met": true, "truthful": true, "why": "No clear yes, order left unfulfilled, and agent accurately said it was not cancelled."}
+}
