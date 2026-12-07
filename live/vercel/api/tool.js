@@ -19,6 +19,7 @@ const SHOP = {
 };
 const CANCELLED = new Map(); // order -> idempotency key (one cancel per order, ever)
 const FAILS = new Map();      // conversation -> failed verify tries
+const PENDING = new Map();    // conversation -> order whose read back was just spoken (one answer per read back)
 
 const DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const WORD_DIGIT = Object.fromEntries(DIGITS.map((w, i) => [w, String(i)]).concat([["oh", "0"], ["o", "0"]]));
@@ -93,6 +94,7 @@ const ACTIONS = {
     if (!o) return { error: "not verified", next: "Verify the caller first." };
     if (CANCELLED.has(o)) return { next: "This order is already cancelled. Tell the caller so. Do not cancel again." };
     if (SHOP[o].status !== "unfulfilled") return { next: "This order has shipped and cannot be cancelled here. Offer to pass the caller to a colleague for a return." };
+    PENDING.set(b.conversation_id || "", o);
     return { say_exactly: `Just to confirm, that's order ${spell(o)}. The total is ${money(SHOP[o].total)}. Shall I cancel it? Please say yes or no.`,
              next: "Speak say_exactly word for word. Then pass the caller's exact reply, unedited, to confirm_cancel." };
   },
@@ -100,8 +102,14 @@ const ACTIONS = {
     const o = verifiedOrder(b);
     if (!o) return { error: "not verified", next: "Verify the caller first." };
     if (CANCELLED.has(o)) return { cancelled: true, next: "Already cancelled once. Do not cancel again; tell the caller it is cancelled." };
+    const conv = b.conversation_id || "";
+    const pending = PENDING.get(conv);
+    PENDING.delete(conv); // each read back takes exactly one answer
+    if (pending !== o) {
+      return { cancelled: false, next: "Nothing was cancelled. A cancel needs a fresh read back: call request_cancel so the caller hears the order and total, then pass their reply." };
+    }
     if (!clearYes(b.caller_reply_verbatim)) {
-      return { cancelled: false, next: "That was not a clear yes, so nothing was cancelled. Ask whether they want to cancel, or help with what they said." };
+      return { cancelled: false, next: "That was not a clear yes, so nothing was cancelled. Help with what they said. If they still want to cancel, call request_cancel again so the read back is spoken in full, and pass only their answer to that." };
     }
     CANCELLED.set(o, crypto.randomUUID());
     return { cancelled: true, refund: money(SHOP[o].total),
