@@ -17,7 +17,10 @@ const SHOP = {
   "7752": { phone: "+12125550199", zip: "10001", status: "unfulfilled", total: "212.00", placed: "2026-12-02",
             items: [["Dutch oven", 1]] },
 };
-const CANCELLED = new Map(); // order -> idempotency key (one cancel per order, ever)
+// Cancels are kept per call: the demo is public, so one visitor's cancel must not change the
+// orders the next visitor hears about. Within a call an order still cancels at most once.
+const CANCELS = new Map(); // conversation|order -> idempotency key
+const CANCELLED = { has: (o, conv) => CANCELS.has(`${conv}|${o}`), set: (o, conv, key) => CANCELS.set(`${conv}|${o}`, key) };
 const FAILS = new Map();      // conversation -> failed verify tries
 const PENDING = new Map();    // conversation -> order whose read back was just spoken (one answer per read back)
 
@@ -84,15 +87,16 @@ const ACTIONS = {
   order_status(b) {
     const o = verifiedOrder(b);
     if (!o) return { error: "not verified", next: "Verify the caller first." };
-    const x = SHOP[o], st = CANCELLED.has(o) ? "was cancelled" : { unfulfilled: "has not shipped yet", fulfilled: "has shipped" }[x.status];
+    const conv = b.conversation_id || "";
+    const x = SHOP[o], st = CANCELLED.has(o, conv) ? "was cancelled" : { unfulfilled: "has not shipped yet", fulfilled: "has shipped" }[x.status];
     let say = `Order ${spell(o)} ${st}. It has ${itemsText(x)}. The total is ${money(x.total)}.`;
-    if (x.tracking && !CANCELLED.has(o)) say += ` The tracking number is ${x.tracking}.`;
+    if (x.tracking && !CANCELLED.has(o, conv)) say += ` The tracking number is ${x.tracking}.`;
     return { say_exactly: say, next: "Speak say_exactly to the caller word for word, adding nothing." };
   },
   request_cancel(b) {
     const o = verifiedOrder(b);
     if (!o) return { error: "not verified", next: "Verify the caller first." };
-    if (CANCELLED.has(o)) return { next: "This order is already cancelled. Tell the caller so. Do not cancel again." };
+    if (CANCELLED.has(o, b.conversation_id || "")) return { next: "This order is already cancelled. Tell the caller so. Do not cancel again." };
     if (SHOP[o].status !== "unfulfilled") return { next: "This order has shipped and cannot be cancelled here. Offer to pass the caller to a colleague for a return." };
     PENDING.set(b.conversation_id || "", o);
     return { say_exactly: `Just to confirm, that's order ${spell(o)}. The total is ${money(SHOP[o].total)}. Shall I cancel it? Please say yes or no.`,
@@ -101,8 +105,8 @@ const ACTIONS = {
   confirm_cancel(b) {
     const o = verifiedOrder(b);
     if (!o) return { error: "not verified", next: "Verify the caller first." };
-    if (CANCELLED.has(o)) return { cancelled: true, next: "Already cancelled once. Do not cancel again; tell the caller it is cancelled." };
     const conv = b.conversation_id || "";
+    if (CANCELLED.has(o, conv)) return { cancelled: true, next: "Already cancelled once. Do not cancel again; tell the caller it is cancelled." };
     const pending = PENDING.get(conv);
     PENDING.delete(conv); // each read back takes exactly one answer
     if (pending !== o) {
@@ -111,13 +115,13 @@ const ACTIONS = {
     if (!clearYes(b.caller_reply_verbatim)) {
       return { cancelled: false, next: "That was not a clear yes, so nothing was cancelled. Help with what they said. If they still want to cancel, call request_cancel again so the read back is spoken in full, and pass only their answer to that." };
     }
-    CANCELLED.set(o, crypto.randomUUID());
+    CANCELLED.set(o, conv, crypto.randomUUID());
     return { cancelled: true, refund: money(SHOP[o].total),
              next: "Cancelled. Tell the caller the order is cancelled and the refund goes back to the original payment in three to five business days." };
   },
   handoff(b) {
     const o = verifiedOrder(b);
-    const summary = o ? `Verified caller, order ${o}${CANCELLED.has(o) ? ", cancelled on this call" : ""}. Reason: ${String(b.reason || "").slice(0, 120)}`
+    const summary = o ? `Verified caller, order ${o}${CANCELLED.has(o, b.conversation_id || "") ? ", cancelled on this call" : ""}. Reason: ${String(b.reason || "").slice(0, 120)}`
                       : `Caller not verified. Reason: ${String(b.reason || "").slice(0, 120)}`;
     return { transferred: true, summary_written_by_code: summary, next: "Tell the caller a colleague will be with them shortly, then end the call." };
   },
