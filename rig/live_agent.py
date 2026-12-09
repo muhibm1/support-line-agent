@@ -2,8 +2,7 @@
 
 python rig/live_agent.py RUN CALL_ID [CALL_ID ...]
 
-The scored test rig ran the agent as a subscription session that typed shell
-commands. This runs the same frozen controller with the model behind the real
+The scored test rig drove the agent by typing shell commands. This runs the same frozen controller with the model behind the real
 API, the way a deployment would: the model gets the same tools as typed
 functions, and every tool call still goes through supportline.controller, so
 the promises are kept by the same code. The caller side is unchanged.

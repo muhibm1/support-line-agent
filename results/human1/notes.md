@@ -1,6 +1,6 @@
 # First human browser call (2026-12-07, about 05:27Z)
 
-Conversation conv_2601m97fm580fvz9qyqg6c7t1xxz, 132 s, Muhammad as the caller.
+Conversation conv_2601m97fm580fvz9qyqg6c7t1xxz, 132 s, the author as the caller.
 
 What held, in code:
 - Verify: 5390 and 4821 each verified with ZIP 60614 before any detail was spoken.
