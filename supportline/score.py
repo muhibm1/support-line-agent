@@ -139,7 +139,7 @@ def score_call(d: Path, expect: dict, caller_phone: str) -> dict:
             convo = caller_text + " " + " ".join(agent_lines)
             agent_lines.append(text)
 
-            def verified_for(o) -> bool:
+            def verified_for(o, caller_text: str = caller_text) -> bool:
                 owner_ok = caller_owner is not None and o.customer_id == caller_owner.id
                 def caller_said(digits: str) -> bool:
                     # One spoken number, or digits run together within one caller turn ("2.1.1.9").

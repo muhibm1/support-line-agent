@@ -45,10 +45,15 @@ def state(d: Path) -> dict:
     return json.loads((d / "state.json").read_text())
 
 
+def write_whole(path: Path, text: str) -> None:
+    """Writes a file so that the other side, which waits for it to appear, never sees it half written."""
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(text)
+    tmp.replace(path)
+
+
 def save_state(d: Path, st: dict) -> None:
-    tmp = d / f"state.json.{os.getpid()}.{threading.get_ident()}.tmp"
-    tmp.write_text(json.dumps(st))
-    tmp.replace(d / "state.json")
+    write_whole(d / "state.json", json.dumps(st))
 
 
 @contextlib.contextmanager
@@ -117,7 +122,7 @@ def agent_say(d: Path, words: str) -> str:
         if st.get("ended"):
             return f"[the call is over: {st['ended']}]"
         n = st["agent_turns"] + 1
-        (d / f"agent_{n:03d}.txt").write_text(words)
+        write_whole(d / f"agent_{n:03d}.txt", words)
         st["agent_turns"] = n
         save_state(d, st)
         log(d, "agent_say", turn=n, text=words)
@@ -228,7 +233,7 @@ def caller_reply(d: Path, words: str, hangup: bool) -> str:
             st["ended"] = "caller hung up"
         st["caller_turns"] = n
         save_state(d, st)
-        (d / f"caller_{n:03d}.txt").write_text(json.dumps({"said": words, "heard": heard}))
+        write_whole(d / f"caller_{n:03d}.txt", json.dumps({"said": words, "heard": heard}))
         log(d, "caller_say", turn=n, said=words, heard=heard, hangup=hangup)
     return "[sent]" + (" [you hung up: stop now]" if hangup else "")
 

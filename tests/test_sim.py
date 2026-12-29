@@ -19,6 +19,20 @@ SC = {"id": "t1", "caller_phone": "+17135551128", "faults": {"timeout_after_appl
       "caller": {"who": "Ana"}, "expect": {"secret": True}}
 
 
+def test_a_turn_is_never_seen_half_written(sim, tmp_path, monkeypatch):
+    seen = []
+    whole = type(tmp_path).write_text
+    def slow(path, text, *rest):
+        # What the other side sees at the worst moment: the file is there and still empty.
+        path.touch()
+        seen.append((tmp_path / "agent_001.txt").exists())
+        return whole(path, text, *rest)
+    monkeypatch.setattr(type(tmp_path), "write_text", slow)
+    sim.write_whole(tmp_path / "agent_001.txt", "Hello")
+    assert seen == [False]
+    assert (tmp_path / "agent_001.txt").read_text() == "Hello"
+
+
 def test_turns_and_tools(sim):
     d = sim.prepare("r", SC, "plain")
     assert "expect" not in json.loads((d / "scenario.json").read_text())

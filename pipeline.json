@@ -1,0 +1,20 @@
+{
+  "about": "How the pipeline checks this project. Its README explains every setting.",
+  "level": "showcase",
+  "public": true,
+  "main": "main",
+  "author": "90530587+muhibm1@users.noreply.github.com",
+  "commands": {
+    "install": "[ -d .venv ] || python3 -m venv .venv; .venv/bin/python -m pip install --quiet -r requirements-dev.txt",
+    "test": ".venv/bin/python -m pytest -q"
+  },
+  "ownChecks": [],
+  "exceptions": [
+    {
+      "id": "no-command-lint",
+      "rule": "lint",
+      "why": "The pipeline already looks for mistakes and holes in the Python. A linter of its own is a new package, to decide later.",
+      "until": "2027-12-20"
+    }
+  ]
+}
