@@ -1,2 +1,2 @@
 # What the tests need.
-pytest==9.1.1  # MIT
+pytest==9.2.0  # MIT
